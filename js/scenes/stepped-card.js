@@ -33,6 +33,7 @@ export function createSteppedCardScene(root, { isMobile }, { starts, end, titles
 
   return {
     el: root,
+    stepStarts: starts,
     fit() {
       fitCardToStage({ stage, body: cards, isMobile });
     },

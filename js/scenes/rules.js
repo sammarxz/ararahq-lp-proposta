@@ -146,5 +146,5 @@ export function createRulesScene(root, { isMobile }) {
     }
   }
 
-  return { el: root, fit, update };
+  return { el: root, fit, update, stepStarts: [0, SECOND_RULE_AT] };
 }

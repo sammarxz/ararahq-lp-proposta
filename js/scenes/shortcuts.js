@@ -207,5 +207,5 @@ export function createShortcutsScene(root, { isMobile }) {
     toast.set(step >= 0 && local > 0.36 && local < 0.97, 'warn', title, text);
   }
 
-  return { el: root, fit, update };
+  return { el: root, fit, update, stepStarts: STEP_STARTS };
 }

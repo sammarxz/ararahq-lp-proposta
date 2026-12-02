@@ -5,6 +5,7 @@ import { initAccordion } from './components/accordion.js';
 import { initNav } from './components/nav.js';
 import { initPerch } from './components/perch.js';
 import { initReveal } from './components/reveal.js';
+import { bindStepJumps } from './components/step-jump.js';
 import { createDotWordmark } from './effects/dot-wordmark.js';
 import { createClosingField, createHalftone } from './effects/glyph-field.js';
 import { createChannelsScene } from './scenes/channels.js';
@@ -34,7 +35,10 @@ const engine = createScrollEngine({ isStatic: env.isStatic });
 
 qsa('[data-scene]').forEach((root) => {
   const create = SCENES[root.dataset.scene];
-  if (create) engine.addScene(create(root, env));
+  if (!create) return;
+  const scene = create(root, env);
+  engine.addScene(scene);
+  if (scene.stepStarts) bindStepJumps(root, scene.stepStarts, env);
 });
 
 createStatement(qs('[data-statement]'), engine, env);

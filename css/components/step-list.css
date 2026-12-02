@@ -137,3 +137,25 @@
 .step-list__title--inline {
   display: inline;
 }
+
+/* Título do passo como atalho para o ponto da cena em que ele fica ativo */
+.step-list__jump {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--duration-fast, 150ms);
+}
+
+@media (hover: hover) {
+  .step-list__jump:hover {
+    text-decoration-color: rgba(155, 232, 234, 0.5);
+  }
+}
