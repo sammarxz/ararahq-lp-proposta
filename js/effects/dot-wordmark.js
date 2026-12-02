@@ -22,8 +22,10 @@ export function createDotWordmark(canvas, { isStatic }) {
   function build() {
     const rect = canvas.getBoundingClientRect();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    width = rect.width;
-    height = rect.height;
+    // medidas inteiras: com zoom ou larguras quebradas o rect vem fracionado e
+    // o índice dos pixels em getImageData deixaria de bater com a linha certa
+    width = Math.round(rect.width);
+    height = Math.round(rect.height);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
