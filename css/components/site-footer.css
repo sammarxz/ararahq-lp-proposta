@@ -73,8 +73,8 @@
   align-items: center;
   gap: 20px;
   flex-wrap: wrap;
-  margin-top: 64px;
-  padding: 22px 0;
+  margin: 64px calc(-1 * var(--guide-edge)) 0;
+  padding: 22px var(--guide-edge);
   border-top: 1px solid var(--guide-line);
   font: 500 12px var(--font-mono);
   color: var(--color-text-subtle);
