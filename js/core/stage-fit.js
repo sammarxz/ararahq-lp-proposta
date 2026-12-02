@@ -7,14 +7,15 @@
  */
 
 const DESKTOP_MIN_WIDTH = 1000;
-const NAV_BAND = 64;
+/** Faixa do palco que fica atrás do nav fixo (lida do token --nav-height). */
+const navBand = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 0;
 const SIDE_PADDING = 48;
 const MOBILE_GUTTER = 24;
 const MOBILE_PADDING_TOP = 76;
 const MOBILE_PADDING_BOTTOM = 28;
 
 function fitDesktop({ stage, width, height, reserved, heightPad }) {
-  const band = window.innerWidth > DESKTOP_MIN_WIDTH ? NAV_BAND : 0;
+  const band = window.innerWidth > DESKTOP_MIN_WIDTH ? navBand() : 0;
   const availableHeight = stage.clientHeight - reserved - band;
   const availableWidth = stage.clientWidth - SIDE_PADDING;
   const scale = Math.min(1, availableHeight / (height + heightPad), availableWidth / width);

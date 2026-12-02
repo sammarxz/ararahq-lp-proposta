@@ -7,7 +7,7 @@
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: 88px;
+  top: calc(var(--nav-height) + 24px);
   display: flex;
   align-items: center;
   gap: 10px;

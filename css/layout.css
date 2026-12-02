@@ -145,7 +145,7 @@
   height: 100vh;
   height: 100svh;
   margin: 0 auto;
-  padding: 100px 0 40px;
+  padding: calc(var(--nav-height) + 36px) 0 40px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--split-gap);
@@ -200,8 +200,8 @@
   position: relative;
   align-self: stretch;
   min-height: 0;
-  margin: -100px var(--split-end-stage, calc(-1 * var(--guide-edge))) -40px var(--split-start-stage, calc(var(--split-gap) / -2));
-  padding: 140px 24px 24px;
+  margin: calc(-1 * (var(--nav-height) + 36px)) var(--split-end-stage, calc(-1 * var(--guide-edge))) -40px var(--split-start-stage, calc(var(--split-gap) / -2));
+  padding: calc(var(--nav-height) + 76px) 24px 24px;
   display: grid;
   justify-items: center;
   align-items: start;
@@ -254,7 +254,7 @@
   .split__sticky {
     grid-template-columns: 1fr;
     grid-template-rows: auto minmax(0, 1fr);
-    padding-top: 84px;
+    padding-top: calc(var(--nav-height) + 20px);
   }
 
   .split__sticky::before {
@@ -304,7 +304,7 @@
 
 .is-mobile .split__sticky {
   min-height: 0;
-  padding-top: 72px;
+  padding-top: calc(var(--nav-height) + 8px);
   padding-bottom: 56px;
   row-gap: 28px;
 }
