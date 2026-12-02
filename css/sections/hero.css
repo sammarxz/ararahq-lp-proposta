@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Hero
+   Título, chamadas, preview do painel com a arara pousada e linha de confiança.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--nav-height) 0 0;
+  color: var(--color-text);
+  background:
+    linear-gradient(180deg, rgba(3, 13, 15, 0.55) 0%, rgba(3, 13, 15, 0.15) 30%, rgba(3, 13, 15, 0.45) 70%, var(--color-bg) 100%),
+    url("../../assets/img/plumagem.webp") center 20% / cover var(--color-bg);
+}
+
+.hero__halftone--start {
+  top: var(--nav-height);
+}
+
+.hero__halftone--end {
+  --halftone-origin: 100% 50%;
+  right: 0;
+  top: 42%;
+  height: min(380px, 34vw);
+}
+
+/* Texto --------------------------------------------------------------------- */
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(80px, 11vh, 120px);
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+
+.hero__title {
+  margin-top: 26px;
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero__line {
+  display: block;
+}
+
+.hero__line--accent {
+  color: var(--color-mint);
+}
+
+/* Cada palavra sobe de dentro de uma máscara; --i define a ordem */
+.hero__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+
+.hero__word-inner {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: hero-word-rise 1s var(--ease-soft) forwards;
+  animation-delay: calc(0.12s + var(--i, 0) * 0.06s);
+}
+
+@keyframes hero-word-rise {
+  to {
+    transform: none;
+  }
+}
+
+.hero__lead {
+  max-width: 640px;
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+  opacity: 0;
+  animation: fade-in 0.9s 0.6s forwards;
+}
+
+.hero__highlight {
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--color-text);
+}
+
+.hero__actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fade-in 0.9s 0.8s forwards;
+}
+
+.hero__note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+  opacity: 0;
+  animation: fade-in 0.9s 1s forwards;
+}
+
+/* Preview do painel ----------------------------------------------------------- */
+
+.hero__stage {
+  --perch-size: clamp(120px, 12.5vw, 186px);
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(var(--vw) - 2 * var(--page-margin)));
+  margin: clamp(48px, 7vh, 72px) auto 0;
+}
+
+.hero__preview {
+  position: relative;
+  border-radius: 14px 14px 0 0;
+  background: #0a1214;
+  box-shadow: var(--ring);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: rise-in 1.1s 0.9s var(--ease-soft) forwards;
+}
+
+/* o fim do preview some em degradê para o fundo */
+.hero__preview::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: 0;
+  z-index: 3;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5, 10, 11, 0), rgba(5, 10, 11, 0.85) 70%, var(--color-bg));
+}
+
+.hero__preview-bar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-radius: 14px 14px 0 0;
+}
+
+.hero__preview-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-border);
+}
+
+.hero__preview-url {
+  margin-left: 10px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+/* Arara pousada na borda do preview; o poleiro coincide com o topo do frame */
+.perch {
+  position: absolute;
+  z-index: 5;
+  right: 2%;
+  top: calc(var(--perch-size) * -1.206);
+  width: var(--perch-size);
+  padding: 0;
+  opacity: 0;
+  animation: perch-land 0.7s 1.05s var(--ease-out) forwards;
+}
+
+.perch__image {
+  width: 100%;
+  height: auto;
+}
+
+.perch:focus-visible {
+  outline: none;
+}
+
+.perch:focus-visible .perch__image {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.perch__bubble {
+  position: absolute;
+  left: 30%;
+  bottom: calc(100% - 4px);
+  width: max-content;
+  max-width: 220px;
+  padding: 11px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #f2f7f7;
+  color: var(--color-ink);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-6px, 6px) scale(0.92);
+  transform-origin: 0 100%;
+  transition: opacity 0.16s ease-in, transform 0.2s ease-in;
+}
+
+.perch__bubble::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: #f2f7f7;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.perch__bubble-title {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.perch.is-talking .perch__bubble {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.22s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+@keyframes perch-land {
+  from {
+    opacity: 0;
+    transform: translateY(-36px) rotate(8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Linha de confiança ------------------------------------------------------------ */
+
+.hero__trust {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--guide-line);
+  background: var(--color-bg);
+}
+
+.hero__trust-list {
+  width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+  padding: 26px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.hero__trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__trust-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-mint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 1100px) {
+  .hero__stage {
+    margin-top: calc(var(--perch-size) * 1.08);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero__stage {
+    margin-top: 40px;
+  }
+
+  .perch {
+    display: none;
+  }
+}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   FAQ (10 · perguntas frequentes)
+   Coluna de abertura à esquerda, com o bloco de dúvida no pé, e a lista à direita.
+   ========================================================================== */
+
+.faq__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 100px;
+}
+
+/* divisória entre as colunas */
+.faq__layout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 450px;
+  width: 1px;
+  background: var(--guide-line);
+}
+
+.faq__intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 96px;
+}
+
+.faq__title {
+  margin-top: 20px;
+  font-size: 48px;
+}
+
+.faq__more {
+  margin-top: 20px;
+}
+
+.faq__ask {
+  margin: 48px -50px 0 calc(-1 * var(--guide-edge));
+  padding: 32px 50px 36px var(--guide-edge);
+  border-top: 1px solid var(--guide-line);
+  background: var(--color-surface-1);
+}
+
+.faq__ask-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.faq__ask-text {
+  margin: 10px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.faq__ask-link {
+  margin-top: 16px;
+}
+
+.faq__list {
+  --accordion-pad-start: 50px;
+  --accordion-pad-end: var(--guide-edge);
+  margin: 0 calc(-1 * var(--guide-edge)) 0 -50px;
+}
+
+@media (max-width: 1000px) {
+  .faq__layout::before {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .faq__layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq__intro {
+    padding-top: 72px;
+  }
+
+  .faq__ask {
+    margin: 40px calc(-1 * var(--guide-edge)) 0;
+    padding: 28px var(--guide-edge) 32px;
+  }
+
+  .faq__list {
+    --accordion-pad-start: var(--guide-edge);
+    margin: 0 calc(-1 * var(--guide-edge));
+  }
+}

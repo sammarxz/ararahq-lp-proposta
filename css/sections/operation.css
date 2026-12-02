@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Operation (04 · como a Arara opera)
+   A campanha passa por antes, durante e depois do envio, e pelo plantão diário.
+   ========================================================================== */
+
+.operation {
+  height: 520vh;
+  border-bottom: 1px solid var(--guide-line);
+}
+
+/* Dimensionamento */
+.sizing {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sizing__row {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.meter-track {
+  position: relative;
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.meter-track__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--color-teal);
+}
+
+.sizing__limit {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: calc(96px + (100% - 96px) * 0.72);
+  border-left: 1px dashed var(--color-gold);
+}
+
+.sizing__limit-label {
+  position: absolute;
+  top: -16px;
+  left: -4px;
+  color: var(--color-gold);
+  font: 500 9px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Fluxo do modelo: reprovado → refeito → aprovado */
+.approval-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.approval-flow__arrow {
+  color: var(--color-border-strong);
+}
+
+/* Custo antes de confirmar */
+.cost {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+}
+
+.cost__label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.cost__value {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-gold);
+}
+
+.cost__currency {
+  margin-right: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.confirm-button {
+  display: block;
+  margin-top: 12px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.confirm-button.is-pressed {
+  transform: scale(0.97);
+}
+
+.confirm-button.is-sent {
+  background: var(--color-teal-deep);
+  color: var(--color-mint);
+  box-shadow: var(--ring-active);
+}
+
+/* Filas separadas */
+.lanes {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.lanes__row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.lanes__track {
+  position: relative;
+  height: 22px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.lanes__message {
+  position: absolute;
+  top: 6px;
+  width: 12px;
+  height: 10px;
+  border-radius: 3px;
+  animation: lane-travel linear infinite;
+}
+
+.lanes--bulk .lanes__message { background: #5f7174; }
+.lanes--priority .lanes__message { background: var(--color-mint); }
+
+@keyframes lane-travel {
+  from {
+    left: -14px;
+  }
+
+  to {
+    left: 100%;
+  }
+}
+
+/* Leitura do envio */
+.readout {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.readout__row {
+  display: grid;
+  grid-template-columns: 76px 1fr 46px;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.readout__value {
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-white);
+}
+
+.meter-track__fill--mint { background: var(--color-mint); }
+.meter-track__fill--gold { background: var(--color-gold); }
+
+.spend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.spend__value {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-gold);
+}
+
+/* Plantão: os números acompanhados */
+.watchlist {
+  margin-top: 8px;
+}
+
+.watchlist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  font: 500 13px var(--font-mono);
+  color: var(--color-text);
+  transition: opacity 0.4s, transform 0.5s var(--ease-soft);
+}
+
+.watchlist__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.watchlist__note {
+  margin-left: auto;
+  font: 500 11px var(--font-sans);
+  font-style: normal;
+  transition: color 0.3s;
+}
+
+.watchlist__item--good .watchlist__dot { background: var(--color-mint); }
+.watchlist__item--good .watchlist__note { color: var(--color-mint); }
+.watchlist__item--warn .watchlist__dot { background: var(--color-gold); }
+.watchlist__item--warn .watchlist__note { color: var(--color-gold); }
+
+.watchlist__item.is-out {
+  opacity: 0.35;
+}
+
+.watchlist__item.is-out .watchlist__number {
+  text-decoration: line-through;
+}
+
+.watchlist__item--incoming {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.watchlist__item--incoming.is-in {
+  opacity: 1;
+  transform: none;
+}

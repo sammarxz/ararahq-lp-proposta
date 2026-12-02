@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Hiring (06 · como você contrata)
+   Formulário, diagnóstico, proposta e implantação.
+   ========================================================================== */
+
+.hiring {
+  height: 480vh;
+}
+
+.split__cta--compact {
+  gap: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips__item {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--color-text-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Formulário digitado */
+.typed-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.typed-form__row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.typed-form__value {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: var(--color-text);
+  font: 500 13px var(--font-sans);
+  white-space: nowrap;
+}
+
+.typed-form__value.is-typing {
+  box-shadow: var(--ring-active);
+}
+
+/* Chamada com o especialista */
+.call {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.call__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-teal-deep);
+  color: var(--color-mint);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.call__name {
+  display: block;
+  font-size: 14px;
+}
+
+.call__detail {
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.call__timer {
+  margin-left: auto;
+  font: 500 16px var(--font-mono);
+  color: var(--color-mint);
+}
+
+/* Proposta */
+.proposal {
+  margin-top: 12px;
+  padding: 4px 14px;
+  border-radius: 12px;
+}
+
+.proposal__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  opacity: 0.25;
+  transition: opacity 0.4s;
+}
+
+.proposal__line:last-child {
+  border-bottom: 0;
+}
+
+.proposal__line.is-on {
+  opacity: 1;
+}
+
+.proposal__value {
+  font: 500 12px var(--font-mono);
+  color: var(--color-mint);
+}
+
+.proposal__placeholder {
+  display: block;
+  width: 90px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-border-strong);
+}
+
+/* Dias até a implantação */
+.workdays {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.workdays__day {
+  height: 22px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.workdays__day.is-on {
+  background: var(--color-teal);
+  box-shadow: none;
+}
+
+.workdays__day.is-go {
+  background: var(--color-mint);
+}
+
+.workdays__legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font: var(--font-label);
+  color: var(--color-text-subtle);
+}

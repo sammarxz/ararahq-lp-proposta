@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Flight (02 · o dia em que o número para)
+   Parágrafo que se revela com o scroll, avião de papel e a régua de horários.
+   ========================================================================== */
+
+.scroll-scene__sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+}
+
+.flight {
+  height: 520vh;
+}
+
+.flight__sticky {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(16px, 3vh, 36px);
+  padding: 104px 0 0;
+}
+
+/* Texto palavra a palavra (usado aqui e na frase que fecha a cena) */
+.reading {
+  width: min(1120px, calc(var(--vw) - 2 * var(--page-margin)));
+  margin: 0 auto;
+  font-size: clamp(28px, 2.7vw, 44px);
+  line-height: 1.28;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  text-align: center;
+}
+
+.reading__word {
+  display: inline-block;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition: opacity 0.4s, transform 0.5s var(--ease-soft), color 0.5s;
+}
+
+.reading__word.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.reading__word.is-past {
+  color: var(--color-text-subtle);
+}
+
+.reading__time {
+  display: inline-block;
+  margin: 0 0.08em;
+  padding: 0.42em 0.55em;
+  border-radius: 10px;
+  color: var(--color-mint);
+  font: 500 0.46em/1 var(--font-mono);
+  vertical-align: 0.25em;
+  opacity: 0;
+  transition: opacity 0.4s, background 0.4s, color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-soft);
+}
+
+.reading__time.is-shown {
+  opacity: 1;
+}
+
+.reading__time.is-active {
+  background: var(--color-teal);
+  color: var(--color-ink);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.reading__time--alert.is-active {
+  background: var(--color-gold);
+}
+
+/* Pista do avião --------------------------------------------------------------- */
+
+.flight__lane {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 150px;
+  perspective: 700px;
+}
+
+.flight__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flight__plane {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 88px;
+  height: 55px;
+  margin: -27px 0 0 -44px;
+  will-change: transform;
+}
+
+.flight__plane svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
+}
+
+.flight__impact {
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  margin: -30px 0 0 -40px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.4s;
+}
+
+.flight__question {
+  position: absolute;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -140%) scale(0.6);
+  transition: opacity 0.4s, transform 0.5s var(--ease-out);
+}
+
+.flight__question.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -140%) scale(1);
+}
+
+/* Régua do dia ------------------------------------------------------------------ */
+
+.timeline {
+  --line-progress: 0;
+  position: relative;
+  width: var(--guide-span);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--guide-line);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--line-progress));
+}
+
+.timeline::before {
+  top: 0;
+}
+
+.timeline::after {
+  bottom: 0;
+}
+
+.timeline__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--guide-line);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.timeline__slot {
+  padding: 26px 28px 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.6s var(--ease-soft);
+}
+
+.timeline__slot.is-seen {
+  opacity: 0.38;
+  transform: none;
+}
+
+.timeline__slot.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 44px;
+}
+
+.timeline__bar {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--color-border);
+  transform-origin: bottom;
+  transition: transform 0.6s var(--ease-soft), background 0.4s;
+}
+
+.timeline__time {
+  margin-top: 14px;
+  font-size: clamp(34px, 3vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.timeline__time--long {
+  font-size: clamp(26px, 2.2vw, 36px);
+}
+
+.timeline__slot--alert .timeline__time {
+  color: var(--color-gold);
+}
+
+.timeline__text {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* Frase que fecha a cena ------------------------------------------------------------ */
+
+.statement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 0;
+}
+
+@media (max-width: 760px) {
+  .reading {
+    font-size: 24px;
+  }
+
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .timeline__divider {
+    display: none;
+  }
+
+  .timeline__bars {
+    height: 28px;
+  }
+}

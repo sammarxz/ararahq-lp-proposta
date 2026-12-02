@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050A0B">
+  <meta name="description" content="WhatsApp, voz, SMS e e-mail para empresas, com pessoas e agentes de IA na mesma conversa e um time acompanhando a implantação e a saúde do número todos os dias.">
+  <title>AraraHQ · A plataforma de comunicação na era da IA</title>
+  <link rel="icon" href="assets/img/logo-simbolo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/surface.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/tag.css">
+  <link rel="stylesheet" href="css/components/site-nav.css">
+  <link rel="stylesheet" href="css/components/inbox-mock.css">
+  <link rel="stylesheet" href="css/components/window.css">
+  <link rel="stylesheet" href="css/components/step-list.css">
+  <link rel="stylesheet" href="css/components/stage-badge.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/components/site-footer.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/flight.css">
+  <link rel="stylesheet" href="css/sections/shortcuts.css">
+  <link rel="stylesheet" href="css/sections/rules.css">
+  <link rel="stylesheet" href="css/sections/operation.css">
+  <link rel="stylesheet" href="css/sections/scale.css">
+  <link rel="stylesheet" href="css/sections/hiring.css">
+  <link rel="stylesheet" href="css/sections/channels.css">
+  <link rel="stylesheet" href="css/sections/developers.css">
+  <link rel="stylesheet" href="css/sections/faq.css">
+  <link rel="stylesheet" href="css/sections/closing.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Ícones usados no preview do painel -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M8 10l4 4 4-4"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="icon-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="M4 9h13l-3-3M20 15H7l3 3"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M21 20c0-2-1-4-3-5"/></symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></symbol>
+    <symbol id="icon-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="icon-handoff" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5 1.5 0 3 .5 4 1.3M15 18l2 2 4-4"/></symbol>
+    <symbol id="icon-clip" viewBox="0 0 24 24"><path d="M20 11l-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/></symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24"><path d="M21 3L3 11l7 3 3 7z"/></symbol>
+    <symbol id="icon-read" viewBox="0 0 24 24"><path d="M2 13l4 4 8-9M10 15l2 2 8-9"/></symbol>
+  </svg>
+
+  <header class="site-nav" data-nav>
+    <nav class="site-nav__inner" aria-label="Principal">
+      <a class="site-nav__brand" href="#topo"><img class="site-nav__logo" src="assets/img/logo.svg" alt="AraraHQ" width="137" height="26"></a>
+      <ul class="site-nav__links">
+        <li><a class="site-nav__link" href="#canais">Canais</a></li>
+        <li><a class="site-nav__link" href="#opera">Casos de uso</a></li>
+        <li><a class="site-nav__link" href="#dev">Desenvolvedores</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="site-nav__link site-nav__link--login" href="#">Área do cliente</a>
+        <a class="button button--primary button--sm" href="#fim">
+          <span class="site-nav__cta-label--long">Pedir diagnóstico da operação →</span>
+          <span class="site-nav__cta-label--short">Diagnóstico</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- 01 · Hero -->
+    <section class="hero guides-sides" id="topo" aria-labelledby="hero-title">
+      <span class="halftone halftone--top-left hero__halftone hero__halftone--start" data-halftone aria-hidden="true"></span>
+      <span class="halftone hero__halftone hero__halftone--end" data-halftone aria-hidden="true"></span>
+
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Um cliente enviou 1.003.291 mensagens em 30 dias</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line">
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 0">A</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 1">plataforma</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 2">de</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 3">comunicação</span></span>
+          </span>
+          <span class="hero__line hero__line--accent">
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 4">na</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 5">era</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 6">da</span></span>
+            <span class="hero__word"><span class="hero__word-inner" style="--i: 7">IA.</span></span>
+          </span>
+        </h1>
+        <p class="hero__lead">WhatsApp, voz, SMS e e-mail para empresas, com pessoas e agentes de IA na mesma conversa e <mark class="hero__highlight">o nosso time acompanhando a implantação e a saúde do número</mark> todos os dias.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#fim">Pedir diagnóstico da operação →</a>
+          <a class="button button--secondary" href="#opera">Ver casos de uso</a>
+        </div>
+        <p class="hero__note">Resposta em até 1 dia útil · Implantação assistida · API, SDKs e MCP</p>
+      </div>
+
+      <div class="hero__stage">
+        <figure class="hero__preview">
+          <div class="hero__preview-bar" aria-hidden="true">
+            <span class="hero__preview-dot"></span><span class="hero__preview-dot"></span><span class="hero__preview-dot"></span>
+            <span class="hero__preview-url">app.ararahq.com / conversas</span>
+          </div>
+          <figcaption class="visually-hidden">Tela de Conversas do painel da Arara: o agente de IA atende, passa a conversa para o Lucas com um resumo e ele conclui o atendimento.</figcaption>
+
+          <div class="inbox" aria-hidden="true">
+            <div class="inbox__menu">
+              <div class="inbox__account">
+                <img class="inbox__account-logo" src="assets/img/logo-simbolo.svg" alt="" width="22" height="17">
+                <span class="inbox__account-name"><strong>Loja Aurora</strong><span class="inbox__account-plan">Voo</span></span>
+                <svg class="inbox__icon"><use href="#icon-chevron"/></svg>
+              </div>
+              <p class="inbox__group">Dia a dia</p>
+              <ul class="inbox__nav">
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-home"/></svg>Início</li>
+                <li class="inbox__nav-item inbox__nav-item--active"><svg class="inbox__icon"><use href="#icon-chat"/></svg>Conversas<span class="inbox__count">14</span></li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agentes</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-send"/></svg>Campanhas</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-repeat"/></svg>Automações</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-people"/></svg>Contatos</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-qr"/></svg>Cobranças</li>
+              </ul>
+              <p class="inbox__group">Ferramentas</p>
+              <ul class="inbox__nav">
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-doc"/></svg>Templates</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-phone"/></svg>Números</li>
+                <li class="inbox__nav-item"><svg class="inbox__icon"><use href="#icon-plug"/></svg>Integrações</li>
+              </ul>
+            </div>
+
+            <div class="inbox__list">
+              <div class="inbox__list-head">
+                <span class="inbox__list-title">Conversas</span>
+                <span class="inbox__tabs"><span class="inbox__tab inbox__tab--active">Caixa</span><span class="inbox__tab">Atendimento</span></span>
+              </div>
+              <p class="inbox__search"><svg class="inbox__icon"><use href="#icon-search"/></svg>Buscar por nome ou número</p>
+              <p class="inbox__filters">
+                <span class="inbox__filter inbox__filter--active">Todas</span><span class="inbox__filter">Comigo</span><span class="inbox__filter">Sem dono</span><span class="inbox__filter">Agente</span>
+              </p>
+              <ul>
+                <li class="inbox__conversation inbox__conversation--active"><span class="inbox__avatar">MA</span><p class="inbox__preview"><strong>Marina Alves</strong><span class="inbox__snippet">Feito, Marina. Chega amanhã no endereço novo.</span></p><span class="inbox__time">08:52</span><span class="inbox__owner">Lucas</span></li>
+                <li class="inbox__conversation"><span class="inbox__avatar inbox__avatar--gold">PR</span><p class="inbox__preview"><strong>Paulo Reis</strong><span class="inbox__snippet">Quero. Manda o link.</span></p><span class="inbox__time">09:14</span><span class="inbox__owner inbox__owner--agent">Agente</span></li>
+                <li class="inbox__conversation"><span class="inbox__avatar inbox__avatar--indigo">DL</span><p class="inbox__preview"><strong>Diego Lima</strong><span class="inbox__snippet">Quero simular as parcelas.</span></p><span class="inbox__time">09:20</span><span class="inbox__owner inbox__owner--none">Sem dono</span></li>
+                <li class="inbox__conversation"><span class="inbox__avatar inbox__avatar--rose">CD</span><p class="inbox__preview"><strong>Carla Dias</strong><span class="inbox__snippet">Ótimo, obrigada.</span></p><span class="inbox__time">09:31</span><span class="inbox__owner">Bia</span></li>
+                <li class="inbox__conversation"><span class="inbox__avatar inbox__avatar--green">JS</span><p class="inbox__preview"><strong>João Souza</strong><span class="inbox__snippet">Confirmado para amanhã, 14h.</span></p><span class="inbox__time">09:40</span><span class="inbox__owner inbox__owner--agent">Agente</span></li>
+              </ul>
+            </div>
+
+            <div class="inbox__thread">
+              <div class="inbox__thread-head">
+                <span class="inbox__avatar">MA</span>
+                <p><strong>Marina Alves</strong><span class="inbox__thread-status">Janela aberta, faltam 23 h</span></p>
+              </div>
+              <ol class="inbox__messages">
+                <li class="inbox__message inbox__message--in"><p>Meu pedido 4821 está atrasado?</p><span class="inbox__stamp">08:47</span></li>
+                <li class="inbox__message inbox__message--out">
+                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
+                  <p>Oi, Marina. Ele saiu hoje e chega amanhã.</p>
+                  <span class="inbox__stamp">08:47 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
+                </li>
+                <li class="inbox__message inbox__message--in"><p>Quero mudar o endereço.</p><span class="inbox__stamp">08:48</span></li>
+                <li class="inbox__event"><svg class="inbox__icon"><use href="#icon-handoff"/></svg>O agente passou a conversa ao Lucas, com um resumo.</li>
+                <li class="inbox__message inbox__message--out">
+                  <span class="inbox__author">Lucas, do suporte</span>
+                  <p>Feito, Marina. Chega amanhã no endereço novo.</p>
+                  <span class="inbox__stamp">08:52 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
+                </li>
+              </ol>
+              <p class="inbox__composer">
+                <svg class="inbox__icon"><use href="#icon-clip"/></svg>
+                <span class="inbox__composer-text">Escreva uma mensagem</span>
+                <span class="inbox__send"><svg class="inbox__icon"><use href="#icon-plane"/></svg></span>
+              </p>
+            </div>
+          </div>
+        </figure>
+
+        <button class="perch" type="button" data-perch aria-label="Arara: passe o mouse ou toque para ela falar">
+          <img class="perch__image" src="assets/img/arara-ht.webp" alt="Arara-canindé em meio-tom pousada no painel" width="733" height="1019">
+          <span class="perch__bubble" data-perch-bubble aria-live="polite"></span>
+        </button>
+      </div>
+
+      <div class="hero__trust guides-cross">
+        <ul class="hero__trust-list">
+          <li class="hero__trust-item"><svg class="hero__trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Meta Tech Provider</li>
+          <li class="hero__trust-item"><svg class="hero__trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>99,5% em contrato · 99,85% medido em 60 dias</li>
+          <li class="hero__trust-item"><svg class="hero__trust-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Dados no Brasil, em São Paulo</li>
+          <li class="hero__trust-item"><svg class="hero__trust-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Contrato em português e nota fiscal no CNPJ</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 · O dia em que o número para -->
+    <section class="section guides scroll-scene flight" id="dia" data-scene="flight" aria-label="O dia em que o número para">
+      <span class="halftone halftone--top-right" data-halftone aria-hidden="true"></span>
+      <div class="scroll-scene__sticky flight__sticky">
+        <p class="reading" data-ref="reading">
+          <span data-phase="-1">Quem dispara em volume conhece o dia em que o número para de entregar.</span>
+          <span data-phase="0">A campanha sai pela manhã</span>
+          <span class="reading__time" data-phase="0">09:00</span>
+          <span data-phase="1">e as primeiras respostas chegam,</span>
+          <span class="reading__time" data-phase="1">11:30</span>
+          <span data-phase="2">até que, no meio da tarde, o envio trava</span>
+          <span class="reading__time reading__time--alert" data-phase="2">15:10</span>
+          <span data-phase="3">e a equipe comercial fica sem o canal que mais vende.</span>
+        </p>
+
+        <div class="flight__lane" data-ref="lane" aria-hidden="true">
+          <svg class="flight__trail">
+            <path data-ref="trail" fill="none" stroke="#1C99A7" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path data-ref="trail" fill="none" stroke="#9BE8EA" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path data-ref="trail" fill="none" stroke="#F3B64B" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+          </svg>
+          <div class="flight__plane" data-ref="plane">
+            <svg viewBox="0 0 64 40"><path d="M2 4 L64 20 L24 21 Z" fill="#2BB3C1"/><path d="M2 36 L64 20 L24 21 Z" fill="#1C99A7"/><path d="M2 4 L24 21 L16 21 Z" fill="#9BE8EA"/><path d="M24 21 L64 20 L28 26 Z" fill="#136F7A"/></svg>
+          </div>
+          <svg class="flight__impact" data-ref="impact" viewBox="0 0 80 40"><g stroke="#F3B64B" stroke-width="2" stroke-linecap="round"><path d="M40 30 V14"/><path d="M28 32 L18 22"/><path d="M52 32 L62 22"/><path d="M22 38 H8"/><path d="M58 38 H72"/></g></svg>
+          <span class="flight__question" data-ref="question">Quanto chegou?</span>
+        </div>
+
+        <ol class="timeline" data-ref="timeline">
+          <li class="timeline__slot" data-ref="slot"><div class="timeline__bars" aria-hidden="true"></div><p class="timeline__time">09:00</p><p class="timeline__text">Campanha sai<br>48 mil contatos na fila</p></li>
+          <li class="timeline__slot" data-ref="slot"><div class="timeline__bars" aria-hidden="true"></div><p class="timeline__time">11:30</p><p class="timeline__text">Respostas chegando<br>Comercial fechando venda</p></li>
+          <li class="timeline__slot timeline__slot--alert" data-ref="slot"><div class="timeline__bars" aria-hidden="true"></div><p class="timeline__time">15:10</p><p class="timeline__text">Envio trava<br>Modelo pausado pela Meta</p></li>
+          <li class="timeline__slot" data-ref="slot"><div class="timeline__bars" aria-hidden="true"></div><p class="timeline__time timeline__time--long">Dia seguinte</p><p class="timeline__text">Quanto chegou?<br>Ninguém sabe responder</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="section guides guides--plain statement">
+      <p class="reading" data-statement>Em cobrança e em lançamento, o número parado atrasa o dinheiro que entraria naquele dia, e a equipe passa a semana seguinte tentando recuperar a base.</p>
+    </div>
+
+    <!-- 02 · Antes da Arara -->
+    <section class="section guides split shortcuts" id="atalhos" data-scene="shortcuts" aria-labelledby="atalhos-title">
+      <div class="split__sticky">
+        <div class="split__content">
+          <div>
+            <span class="tag"><span class="tag__index">02</span>Antes da Arara</span>
+            <h2 class="split__title" id="atalhos-title">As saídas rápidas <span class="split__title-accent">costumam custar o número.</span></h2>
+            <p class="split__lead">Quando o envio trava, a tentação é comprar uma lista maior, migrar para uma API não oficial que promete disparo sem limite ou trocar de plataforma esperando que o problema fique com o fornecedor antigo.</p>
+          </div>
+          <div>
+            <ol class="step-list step-list--large">
+              <li class="step-list__item" data-ref="step"><span class="step-list__number">01</span><div><h3 class="step-list__title step-list__title--inline">Migrar para API não oficial</h3><em class="step-list__flag">Banimento</em><p class="step-list__detail"><span class="step-list__detail-inner">Imita o WhatsApp Web por engenharia reversa, deixa a empresa sem acesso à nota de qualidade da Meta e expõe o número a banimento permanente.</span></p></div></li>
+              <li class="step-list__item" data-ref="step"><span class="step-list__number">02</span><div><h3 class="step-list__title step-list__title--inline">Comprar uma lista maior</h3><em class="step-list__flag">Derruba a nota</em><p class="step-list__detail"><span class="step-list__detail-inner">Traz gente que não reconhece a empresa e que, por isso, bloqueia e denuncia.</span></p></div></li>
+              <li class="step-list__item" data-ref="step"><span class="step-list__number">03</span><div><h3 class="step-list__title step-list__title--inline">Trocar de plataforma</h3><em class="step-list__flag">Mesmo problema</em><p class="step-list__detail"><span class="step-list__detail-inner">Parece a saída mais limpa, até a empresa perceber que levou junto o mesmo texto e o mesmo ritmo de envio que derrubaram a nota da primeira vez.</span></p></div></li>
+            </ol>
+          </div>
+          <div class="split__cta">
+            <p>O diagnóstico mostra qual desses riscos pesa na sua operação.</p>
+            <a class="button button--primary button--md" href="#fim">Pedir diagnóstico da operação →</a>
+          </div>
+        </div>
+
+        <div class="split__stage u-dot-grid" data-ref="stage" aria-hidden="true">
+          <div class="stage-badge stage-badge--animated" data-ref="badge"><span class="stage-badge__key">Atalho</span><span data-ref="badgeLabel">Migrar para API não oficial</span></div>
+          <div class="number-card" data-ref="card">
+            <div class="toast" data-ref="toast"><span class="toast__icon">!</span><div class="toast__body"><span class="toast__title"></span><span class="toast__text"></span></div><span class="toast__time">agora</span></div>
+            <div class="window number-card__sheet" data-ref="sheet">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Números / <span class="window__path-current">+55 11 •••• 1180</span></span><span class="window__shortcut">⌘K</span></div>
+              <div class="number-card__head">
+                <span class="number-card__avatar">SE</span>
+                <span><span class="number-card__company">Sua empresa</span><span class="number-card__channel">WhatsApp Business</span></span>
+                <span class="number-card__platform" data-ref="platform">Plataforma A</span>
+              </div>
+              <div class="number-card__number">+55 11 •••• 1180</div>
+              <span class="number-card__status" data-ref="status">Qualidade alta</span>
+              <div class="window__section">
+                <div class="window__section-head"><span>Nota de qualidade</span></div>
+                <div class="quality-meter" data-ref="meter"><span class="quality-meter__band"></span><span class="quality-meter__band"></span><span class="quality-meter__band"></span><span class="quality-meter__needle" data-ref="needle"></span></div>
+                <div class="quality-meter-labels" data-ref="meterLabels"><span>Alta</span><span>Média</span><span>Baixa</span></div>
+                <div class="number-card__no-access" data-ref="noAccess">sem acesso à nota</div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Envios · últimos 7 dias</span></div>
+                <div class="sparkline" data-ref="sparkline"><span class="sparkline__bar"></span><span class="sparkline__bar"></span><span class="sparkline__bar"></span><span class="sparkline__bar"></span><span class="sparkline__bar"></span><span class="sparkline__bar"></span><span class="sparkline__bar"></span></div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Modelo de mensagem</span><span class="number-card__same" data-ref="same">mesmo texto · mesmo ritmo</span></div>
+                <div class="template-preview"><span class="template-preview__line template-preview__line--long"></span><span class="template-preview__line template-preview__line--short"></span><span class="template-preview__button">Ver oferta</span></div>
+              </div>
+              <div class="number-card__rain" data-ref="rain"></div>
+              <div class="stamp" data-ref="stamp">Banimento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Por que o número cai -->
+    <section class="section guides split split--reverse rules" id="regras" data-scene="rules" aria-labelledby="regras-title">
+      <span class="halftone halftone--top-right" data-halftone aria-hidden="true"></span>
+      <div class="split__sticky">
+        <div class="split__content">
+          <div>
+            <span class="tag"><span class="tag__index">03</span>Por que o número cai</span>
+            <h2 class="split__title" id="regras-title">A Meta decide quanto você pode enviar <span class="split__title-accent">a partir do que a sua base fez nos últimos 7 dias.</span></h2>
+          </div>
+          <ol class="step-list">
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">01</span><div><h3 class="step-list__title">Cada modelo tem nota própria, calculada na última semana.</h3><p class="step-list__detail"><span class="step-list__detail-inner">A qualidade do número é calculada com os bloqueios, as denúncias, os silenciamentos e os arquivamentos da última semana, com mais peso para os mais recentes. Cada modelo de mensagem tem uma nota própria, e o modelo que cai para nota baixa fica pausado por 3 horas, depois por 6, e é desativado na terceira vez.</span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">02</span><div><h3 class="step-list__title">Um só limite para todos os números do portfólio.</h3><p class="step-list__detail"><span class="step-list__detail-inner">O limite de envio fora da janela de 24 horas vale para o portfólio da empresa inteiro, compartilhado por todos os números dele. Um portfólio novo começa com 250 destinatários únicos numa janela móvel de 24 horas e sobe por degraus de 2.000, 10.000 e 100.000 até o ilimitado.</span></p></div></li>
+          </ol>
+          <div class="split__cta split__cta--compact split__cta--wide-only">
+            <p class="rules__reading">Na nossa leitura, a maior parte das quedas que um time de disparo sente nasce do encontro desses controles com uma operação que acompanha só o total enviado.</p>
+            <small class="split__cta-note">Fonte: documentação oficial da Meta, resumida em "Qualidade do número no WhatsApp", no blog da Arara.</small>
+            <div class="split__cta-row split__cta-row--divided"><span>Quer saber como o seu número está hoje?</span><a class="button button--primary button--md" href="#fim">Pedir diagnóstico da operação →</a></div>
+          </div>
+        </div>
+
+        <div class="split__stage u-dot-grid" data-ref="stage" aria-hidden="true">
+          <div class="stage-badge"><span class="stage-badge__key" data-ref="badgeKey">Regra 01</span><span data-ref="badgeLabel">Nota de qualidade · últimos 7 dias</span></div>
+          <div class="split__stage-body rules__cards" data-ref="cards">
+            <div class="toast" data-ref="toast"><span class="toast__icon">!</span><div class="toast__body"><span class="toast__title"></span><span class="toast__text"></span></div><span class="toast__time">agora</span></div>
+
+            <div class="window rules__card" data-ref="cardWeek">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Modelos / <span class="window__path-current">lembrete_de_fatura</span></span><span class="window__shortcut">⌘K</span></div>
+              <div class="window__header"><div><span class="window__eyebrow">Modelo de mensagem</span><span class="window__name">lembrete_de_fatura</span></div><span class="status-pill status-pill--ok" data-ref="pillWeek">Ativo</span></div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Últimos 7 dias</span><span>mais peso para os recentes</span></div>
+                <div class="week" data-ref="week"></div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Nota de qualidade</span></div>
+                <div class="quality-meter quality-meter--card"><span class="quality-meter__band"></span><span class="quality-meter__band"></span><span class="quality-meter__band"></span><span class="quality-meter__needle" data-ref="needle"></span></div>
+                <div class="quality-meter-labels"><span>Alta</span><span>Média</span><span>Baixa</span></div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Quando a nota fica baixa</span></div>
+                <div class="pauses">
+                  <div class="pauses__item" data-ref="pause">1ª vez<span class="pauses__label">Pausa de 3 h</span></div>
+                  <div class="pauses__item" data-ref="pause">2ª vez<span class="pauses__label">Pausa de 6 h</span></div>
+                  <div class="pauses__item pauses__item--final" data-ref="pause">3ª vez<span class="pauses__label">Desativado</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="window rules__card is-waiting" data-ref="cardLimit">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Configurações / <span class="window__path-current">Portfólio da empresa</span></span><span class="window__shortcut">⌘K</span></div>
+              <div class="window__header"><div><span class="window__eyebrow">Portfólio da empresa</span><span class="window__name">1 limite para o portfólio</span></div><span class="status-pill status-pill--ok" data-ref="pillLimit">Dentro do limite</span></div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Números do portfólio</span><span>destinatários</span></div>
+                <div class="portfolio">
+                  <div class="portfolio__number"><span class="portfolio__swatch swatch-teal"></span>Número A<span class="portfolio__count" data-ref="count">0</span></div>
+                  <div class="portfolio__number"><span class="portfolio__swatch swatch-mint"></span>Número B<span class="portfolio__count" data-ref="count">0</span></div>
+                  <div class="portfolio__number"><span class="portfolio__swatch swatch-gray"></span>Número C<span class="portfolio__count" data-ref="count">0</span></div>
+                </div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Destinatários únicos fora da janela de 24 h</span></div>
+                <div class="usage-bar"><span class="usage-bar__part swatch-teal" data-ref="usage"></span><span class="usage-bar__part swatch-mint" data-ref="usage"></span><span class="usage-bar__part swatch-gray" data-ref="usage"></span></div>
+                <div class="usage-caption"><span><strong data-ref="used">0</strong> usados</span><span>limite <strong data-ref="cap">250</strong></span></div>
+              </div>
+              <div class="window__section">
+                <div class="window__section-head"><span>Degraus do limite</span></div>
+                <div class="tiers">
+                  <span class="tiers__step" data-ref="tier">250</span><span class="tiers__step" data-ref="tier">2.000</span><span class="tiers__step" data-ref="tier">10.000</span><span class="tiers__step" data-ref="tier">100.000</span><span class="tiers__step" data-ref="tier">Ilimitado</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Como a Arara opera -->
+    <section class="section guides split operation" id="opera" data-scene="operation" aria-labelledby="opera-title">
+      <span class="halftone halftone--bottom-left" data-halftone aria-hidden="true"></span>
+      <div class="split__sticky">
+        <div class="split__content">
+          <div>
+            <span class="tag"><span class="tag__index">04</span>Como a Arara opera</span>
+            <h2 class="split__title" id="opera-title">A Arara opera os seus disparos <span class="split__title-accent">olhando primeiro para a saúde do número.</span></h2>
+            <p class="split__lead">O time acompanha a saúde do número todos os dias, e o custo de cada campanha aparece na tela antes do envio.</p>
+          </div>
+          <ol class="step-list">
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">01</span><div><h3 class="step-list__title">Antes do envio</h3><p class="step-list__detail"><span class="step-list__detail-inner"><span class="step-list__sub"><strong class="step-list__sub-title">Dimensionamento antes do primeiro envio</strong><span class="step-list__sub-text">Base, frequência, janela e volume entram na conta junto com o limite atual do seu portfólio, e o volume cresce no ritmo que a nota do número aguenta.</span></span><span class="step-list__sub"><strong class="step-list__sub-title">Modelo reprovado refeito pela Arara</strong><span class="step-list__sub-text">A Arara confere as regras antes de mandar o modelo para aprovação e, quando a Meta reprova, refaz e reenvia com o motivo que ela devolveu.</span></span></span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">02</span><div><h3 class="step-list__title">No envio</h3><p class="step-list__detail"><span class="step-list__detail-inner"><span class="step-list__sub"><strong class="step-list__sub-title">Custo da campanha na tela antes de confirmar</strong><span class="step-list__sub-text">Cada campanha mostra o custo da Meta antes do envio, e o relatório mostra o consumo depois. A Meta cobra só a mensagem entregue.</span></span><span class="step-list__sub"><strong class="step-list__sub-title">Fila dedicada para cada tipo de mensagem</strong><span class="step-list__sub-text">Código de acesso, aviso transacional e campanha saem cada um pela sua própria fila, e um não atrasa o outro, como nos 597.450 códigos de uma fintech em setembro de 2026.</span></span></span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">03</span><div><h3 class="step-list__title">Depois do envio</h3><p class="step-list__detail"><span class="step-list__detail-inner"><span class="step-list__sub"><strong class="step-list__sub-title">Leitura de cada envio</strong><span class="step-list__sub-text">O painel separa entregue, lido, falha com o motivo e custo por mensagem entregue, campanha a campanha, para você decidir onde aumentar volume e quando pausar.</span></span></span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">04</span><div><h3 class="step-list__title">Todos os dias</h3><p class="step-list__detail"><span class="step-list__detail-inner"><span class="step-list__sub"><strong class="step-list__sub-title">Plantão do número</strong><span class="step-list__sub-text">O plantão da Arara acompanha a saúde dos números, troca o número que perdeu qualidade e pede à Meta o aumento de limite quando a operação está pronta para o próximo degrau. Quem pediu para sair é conferido contato a contato antes de cada disparo.</span></span></span></p></div></li>
+          </ol>
+          <div class="split__cta split__cta--wide-only">
+            <div class="split__cta-row"><span>Quer ver isso rodando no seu cenário?</span><a class="button button--primary button--md" href="#fim">Pedir diagnóstico da operação →</a></div>
+          </div>
+        </div>
+
+        <div class="split__stage u-dot-grid" data-ref="stage" aria-hidden="true">
+          <div class="stage-badge"><span class="stage-badge__key" data-ref="badgeKey">01</span><span data-ref="badgeLabel">Antes do envio</span></div>
+          <div class="split__stage-body" data-ref="cards">
+            <div class="toast" data-ref="toast"><span class="toast__icon">!</span><div class="toast__body"><span class="toast__title"></span><span class="toast__text"></span></div><span class="toast__time">agora</span></div>
+            <div class="window">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Campanhas / <span class="window__path-current">lembrete_de_fatura</span></span><span class="window__shortcut">⌘K</span></div>
+              <div class="window__header"><div><span class="window__eyebrow">Campanha</span><span class="window__name">lembrete_de_fatura</span></div><span class="status-pill status-pill--ok" data-ref="status">Em preparo</span></div>
+              <div class="window-steps"><span class="window-steps__item" data-ref="tab">Antes</span><span class="window-steps__item" data-ref="tab">No envio</span><span class="window-steps__item" data-ref="tab">Depois</span><span class="window-steps__item" data-ref="tab">Todos os dias</span></div>
+              <div class="window-panels">
+                <div class="window-panels__panel is-active" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Dimensionamento</span></div>
+                    <div class="sizing">
+                      <div class="sizing__row">Base<span class="meter-track"><span class="meter-track__fill" data-ref="sizing"></span></span></div>
+                      <div class="sizing__row">Frequência<span class="meter-track"><span class="meter-track__fill" data-ref="sizing"></span></span></div>
+                      <div class="sizing__row">Janela<span class="meter-track"><span class="meter-track__fill" data-ref="sizing"></span></span></div>
+                      <div class="sizing__row">Volume<span class="meter-track"><span class="meter-track__fill" data-ref="sizing"></span></span></div>
+                      <span class="sizing__limit"><span class="sizing__limit-label">limite atual</span></span>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Modelo de mensagem</span><span class="status-pill" data-ref="model">Em análise</span></div>
+                    <div class="approval-flow"><span class="status-pill" data-ref="flow">Reprovado</span><span class="approval-flow__arrow">→</span><span class="status-pill" data-ref="flow">Refeito</span><span class="approval-flow__arrow">→</span><span class="status-pill" data-ref="flow">Aprovado</span></div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Custo estimado da Meta</span></div>
+                    <div class="cost"><span class="cost__label">antes de confirmar</span><span class="cost__value"><span class="cost__currency">US$</span><span data-ref="cost">0,00</span></span></div>
+                    <span class="confirm-button" data-ref="confirm">Confirmar envio</span>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Filas</span><span>separadas</span></div>
+                    <div class="lanes">
+                      <div class="lanes__row lanes--bulk">Campanhas<div class="lanes__track" data-ref="lane" data-lane-count="8" data-lane-duration="7"></div></div>
+                      <div class="lanes__row lanes--priority">Códigos de acesso<div class="lanes__track" data-ref="lane" data-lane-count="4" data-lane-duration="1.6"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Leitura do envio</span></div>
+                    <div class="readout">
+                      <div class="readout__row">Entregue<span class="meter-track"><span class="meter-track__fill" data-ref="readFill"></span></span><span class="readout__value" data-ref="readValue">0%</span></div>
+                      <div class="readout__row">Lido<span class="meter-track"><span class="meter-track__fill meter-track__fill--mint" data-ref="readFill"></span></span><span class="readout__value" data-ref="readValue">0%</span></div>
+                      <div class="readout__row">Falha<span class="meter-track"><span class="meter-track__fill meter-track__fill--gold" data-ref="readFill"></span></span><span class="readout__value" data-ref="readValue">0%</span></div>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Consumo</span></div>
+                    <div class="spend"><span>Depois do envio</span><strong class="spend__value">US$ 2.874,10</strong></div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Plantão do número</span><span class="avatar-stack"><span class="avatar-stack__list"><span class="avatar-stack__item swatch-mint">LS</span><span class="avatar-stack__item swatch-teal">MR</span><span class="avatar-stack__item swatch-gold">AT</span></span><span class="avatar-stack__label">de plantão</span></span></div>
+                    <div class="watchlist">
+                      <div class="watchlist__item watchlist__item--good"><span class="watchlist__dot"></span><span class="watchlist__number">+55 11 •••• 1180</span><em class="watchlist__note">Qualidade alta</em></div>
+                      <div class="watchlist__item watchlist__item--warn"><span class="watchlist__dot"></span><span class="watchlist__number">+55 11 •••• 2241</span><em class="watchlist__note">Qualidade média, em observação</em></div>
+                      <div class="watchlist__item watchlist__item--warn" data-ref="replaced"><span class="watchlist__dot"></span><span class="watchlist__number">+55 11 •••• 3307</span><em class="watchlist__note">Qualidade baixa</em></div>
+                      <div class="watchlist__item watchlist__item--good watchlist__item--incoming" data-ref="replacement"><span class="watchlist__dot"></span><span class="watchlist__number">+55 11 •••• 4410</span><em class="watchlist__note">Trocado pelo plantão</em></div>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Antes de cada disparo</span></div>
+                    <div class="checklist">
+                      <div class="checklist__item" data-ref="check"><span class="checklist__mark">✓</span>Aumento de limite pedido à Meta</div>
+                      <div class="checklist__item" data-ref="check"><span class="checklist__mark">✓</span>Quem pediu para sair, conferido contato a contato</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Escala -->
+    <section class="section guides scroll-scene scale" id="escala" data-scene="scale" aria-labelledby="escala-title">
+      <span class="halftone halftone--mid-left" data-halftone aria-hidden="true"></span>
+      <span class="halftone halftone--mid-right" data-halftone aria-hidden="true"></span>
+      <div class="scroll-scene__sticky scale__sticky">
+        <p class="scale__number" data-ref="number" aria-hidden="true">980.000</p>
+        <h2 class="scale__caption" id="escala-title" data-ref="caption"><span class="visually-hidden">1.003.291 </span>mensagens em 30 dias de um cliente só, <mark class="scale__caption-highlight" data-ref="highlight">pela API da Arara.</mark></h2>
+        <p class="scale__source" data-ref="source">Hotline Soluções, de 31/08 a 29/09/2026.<a class="text-link" href="#">Ler a história →</a></p>
+        <ul class="kpis" data-ref="kpis">
+          <li class="kpis__item" data-ref="kpi"><span class="kpis__value" data-to="597450" data-decimals="0">0</span><span class="kpis__label">códigos de acesso em setembro, numa fintech</span></li>
+          <li class="kpis__item" data-ref="kpi"><span class="kpis__value" data-to="70" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span><span class="kpis__label">nas vendas no mês, relato do CEO da Hotline</span></li>
+          <li class="kpis__item" data-ref="kpi"><span class="kpis__value" data-to="99.5" data-decimals="1" data-suffix="%">0%</span><span class="kpis__label">de disponibilidade em contrato</span></li>
+          <li class="kpis__item" data-ref="kpi"><span class="kpis__value" data-to="99.85" data-decimals="2" data-suffix="%">0%</span><span class="kpis__label">medidos na média dos últimos 60 dias</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 · Como você contrata -->
+    <section class="section guides split split--reverse hiring" id="contrata" data-scene="hiring" aria-labelledby="contrata-title">
+      <span class="halftone halftone--bottom-right" data-halftone aria-hidden="true"></span>
+      <div class="split__sticky">
+        <div class="split__content">
+          <div>
+            <span class="tag"><span class="tag__index">06</span>Como você contrata</span>
+            <h2 class="split__title" id="contrata-title">Como você contrata <span class="split__title-accent">a Arara.</span></h2>
+            <p class="split__lead">A contratação passa por uma conversa com um especialista, porque o preço depende do volume, da base e do estado em que o seu número está hoje.</p>
+          </div>
+          <ol class="step-list">
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">01</span><div><h3 class="step-list__title">Você conta a operação</h3><p class="step-list__detail"><span class="step-list__detail-inner">No formulário você informa o volume mensal, o tamanho do time, se já usa a API da Meta e para quando precisa. O time responde em até 1 dia útil.</span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">02</span><div><h3 class="step-list__title step-list__title--inline">Diagnóstico com o especialista</h3><em class="step-list__highlight">Onde a venda acontece</em><p class="step-list__detail"><span class="step-list__detail-inner">Ele olha com você a base, os números, o limite atual do portfólio e o que precisa integrar e, quando faz sentido, monta uma demonstração no seu cenário. Conversa de 30 minutos, e você sai com a leitura da nota do seu número e do limite do portfólio.</span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">03</span><div><h3 class="step-list__title">Proposta na sua mesa</h3><p class="step-list__detail"><span class="step-list__detail-inner">Valor da operação, condições e prazo de implantação, com o custo da Meta em linha própria e contrato, DPA e SLA em português prontos para o seu jurídico. Chega em até 3 dias úteis depois do diagnóstico.</span></p></div></li>
+            <li class="step-list__item" data-ref="step"><span class="step-list__number">04</span><div><h3 class="step-list__title">Implantação com o seu time</h3><p class="step-list__detail"><span class="step-list__detail-inner">A Arara conecta o número, configura o domínio de e-mail e as integrações e acompanha os primeiros disparos. Implantação em até 5 dias úteis depois da assinatura.</span></p></div></li>
+          </ol>
+          <div class="split__cta split__cta--compact split__cta--wide-only">
+            <small class="split__cta-note">O que entra no valor da operação</small>
+            <ul class="chips">
+              <li class="chips__item">Equipe atendendo no mesmo número</li>
+              <li class="chips__item">Agentes de IA</li>
+              <li class="chips__item">Campanhas</li>
+              <li class="chips__item">API</li>
+              <li class="chips__item">Plantão do número</li>
+              <li class="chips__item">Implantação feita com o seu time</li>
+            </ul>
+            <div class="split__cta-row split__cta-row--spaced"><a class="button button--primary button--md" href="#fim">Pedir diagnóstico da operação →</a></div>
+          </div>
+        </div>
+
+        <div class="split__stage u-dot-grid" data-ref="stage" aria-hidden="true">
+          <div class="stage-badge"><span class="stage-badge__key" data-ref="badgeKey">01</span><span data-ref="badgeLabel">Você conta a operação</span></div>
+          <div class="split__stage-body" data-ref="cards">
+            <div class="toast" data-ref="toast"><span class="toast__icon">!</span><div class="toast__body"><span class="toast__title"></span><span class="toast__text"></span></div><span class="toast__time">agora</span></div>
+            <div class="window">
+              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Contratação / <span class="window__path-current">sua operação</span></span><span class="window__shortcut">⌘K</span></div>
+              <div class="window__header"><div><span class="window__eyebrow">Contratação</span><span class="window__name">sua operação</span></div><span class="status-pill status-pill--ok" data-ref="status">Formulário</span></div>
+              <div class="window-steps"><span class="window-steps__item" data-ref="tab">Formulário</span><span class="window-steps__item" data-ref="tab">Diagnóstico</span><span class="window-steps__item" data-ref="tab">Proposta</span><span class="window-steps__item" data-ref="tab">Implantação</span></div>
+              <div class="window-panels">
+                <div class="window-panels__panel is-active" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Conte a operação</span></div>
+                    <div class="typed-form">
+                      <div class="typed-form__row">Volume mensal<span class="typed-form__value" data-ref="field" data-value="120 mil mensagens"></span></div>
+                      <div class="typed-form__row">Tamanho do time<span class="typed-form__value" data-ref="field" data-value="8 pessoas"></span></div>
+                      <div class="typed-form__row">Já usa a API da Meta<span class="typed-form__value" data-ref="field" data-value="Sim"></span></div>
+                      <div class="typed-form__row">Para quando precisa<span class="typed-form__value" data-ref="field" data-value="Próximo mês"></span></div>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Resposta</span></div>
+                    <div class="checklist"><div class="checklist__item" data-ref="reply"><span class="checklist__mark">✓</span>O time responde em até 1 dia útil</div></div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Diagnóstico</span><span>onde a venda acontece</span></div>
+                    <div class="call"><span class="call__avatar">ES</span><div><strong class="call__name">Especialista da Arara</strong><span class="call__detail">conversa de 30 minutos</span></div><span class="call__timer" data-ref="timer">00:00</span></div>
+                    <div class="checklist">
+                      <div class="checklist__item" data-ref="topic"><span class="checklist__mark">✓</span>Base</div>
+                      <div class="checklist__item" data-ref="topic"><span class="checklist__mark">✓</span>Números</div>
+                      <div class="checklist__item" data-ref="topic"><span class="checklist__mark">✓</span>Limite atual do portfólio</div>
+                      <div class="checklist__item" data-ref="topic"><span class="checklist__mark">✓</span>O que precisa integrar</div>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Você sai com</span></div>
+                    <div class="checklist">
+                      <div class="checklist__item" data-ref="outcome"><span class="checklist__mark">✓</span>Leitura da nota do seu número</div>
+                      <div class="checklist__item" data-ref="outcome"><span class="checklist__mark">✓</span>Leitura do limite do portfólio</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Proposta</span><span>em até 3 dias úteis</span></div>
+                    <div class="proposal">
+                      <div class="proposal__line" data-ref="proposalLine">Valor da operação<span class="proposal__placeholder"></span></div>
+                      <div class="proposal__line" data-ref="proposalLine">Condições e prazo de implantação<span class="proposal__placeholder"></span></div>
+                      <div class="proposal__line" data-ref="proposalLine">Custo da Meta<span class="proposal__value">linha própria</span></div>
+                      <div class="proposal__line" data-ref="proposalLine">Contrato, DPA e SLA<span class="proposal__value">em português</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="window-panels__panel" data-ref="panel">
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Implantação com o seu time</span></div>
+                    <div class="checklist">
+                      <div class="checklist__item" data-ref="setup"><span class="checklist__mark">✓</span>Número conectado</div>
+                      <div class="checklist__item" data-ref="setup"><span class="checklist__mark">✓</span>Domínio de e-mail configurado</div>
+                      <div class="checklist__item" data-ref="setup"><span class="checklist__mark">✓</span>Integrações</div>
+                      <div class="checklist__item" data-ref="setup"><span class="checklist__mark">✓</span>Primeiros disparos acompanhados</div>
+                    </div>
+                  </div>
+                  <div class="window__section">
+                    <div class="window__section-head"><span>Implantação</span><span>em até 5 dias úteis</span></div>
+                    <div class="workdays"><span class="workdays__day" data-ref="day"></span><span class="workdays__day" data-ref="day"></span><span class="workdays__day" data-ref="day"></span><span class="workdays__day" data-ref="day"></span><span class="workdays__day" data-ref="day"></span></div>
+                    <div class="workdays__legend"><span>assinatura</span><span>dia útil 5</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Canais -->
+    <section class="section guides channels" id="canais" data-scene="channels" aria-labelledby="canais-title">
+      <div class="channels__sticky">
+        <div class="container channels__content">
+          <span class="tag reveal" data-reveal><span class="tag__index">08</span>Canais</span>
+          <h2 class="section-title channels__title reveal" id="canais-title" data-reveal>WhatsApp, voz, SMS e <span class="nowrap">e-mail</span> na mesma conversa.</h2>
+
+          <div class="hub" aria-hidden="true">
+            <svg class="hub__lines hub__lines--base" viewBox="0 0 1280 380" preserveAspectRatio="none">
+              <path d="M330 95 C 480 95, 500 190, 580 190"/><path d="M330 285 C 480 285, 500 190, 580 190"/><path d="M950 95 C 800 95, 780 190, 700 190"/><path d="M950 285 C 800 285, 780 190, 700 190"/>
+            </svg>
+            <svg class="hub__lines hub__lines--lit" viewBox="0 0 1280 380" preserveAspectRatio="none">
+              <path data-ref="line" pathLength="1" d="M330 95 C 480 95, 500 190, 580 190"/><path data-ref="line" pathLength="1" d="M330 285 C 480 285, 500 190, 580 190"/><path data-ref="line" pathLength="1" d="M950 95 C 800 95, 780 190, 700 190"/><path data-ref="line" pathLength="1" d="M950 285 C 800 285, 780 190, 700 190"/>
+            </svg>
+            <div class="hub__center"><img class="hub__logo" src="assets/img/logo-simbolo.svg" alt=""></div>
+            <div class="hub__channel hub__channel--top-left" data-ref="channel"><svg class="hub__icon" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.6A8.5 8.5 0 1 1 21 12z"/></svg><span class="hub__label">WhatsApp</span></div>
+            <div class="hub__channel hub__channel--bottom-left" data-ref="channel"><svg class="hub__icon" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg><span class="hub__label">Voz no WhatsApp</span></div>
+            <div class="hub__channel hub__channel--top-right" data-ref="channel"><svg class="hub__icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21l3-4M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg><span class="hub__label">SMS</span></div>
+            <div class="hub__channel hub__channel--bottom-right" data-ref="channel"><svg class="hub__icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg><span class="hub__label">E-mail</span></div>
+          </div>
+
+          <ul class="channel-list reveal" data-reveal>
+            <li class="channel-list__item" data-ref="description"><h3 class="channel-list__title">WhatsApp</h3><p class="channel-list__text">Avisos e cobranças pelo número da empresa, com botões e Pix na conversa.</p></li>
+            <li class="channel-list__item" data-ref="description"><h3 class="channel-list__title">Voz no WhatsApp</h3><p class="channel-list__text">A IA atende, transcreve e transfere para o time.</p></li>
+            <li class="channel-list__item" data-ref="description"><h3 class="channel-list__title">SMS</h3><p class="channel-list__text">Códigos de acesso e avisos curtos.</p></li>
+            <li class="channel-list__item" data-ref="description"><h3 class="channel-list__title">E-mail</h3><p class="channel-list__text">Recibos, boletos e comunicados com o domínio da empresa.</p></li>
+          </ul>
+
+          <div class="channels__closer" data-ref="closer">
+            <p>Comece pelo WhatsApp e ligue os outros canais quando a operação pedir.</p>
+            <a class="button button--primary" href="#fim">Falar com um especialista →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Desenvolvedores -->
+    <section class="section guides developers" id="dev" aria-labelledby="dev-title">
+      <div class="container">
+        <div class="section-head developers__head reveal" data-reveal>
+          <span class="tag"><span class="tag__index">09</span>Desenvolvedores</span>
+          <h2 class="section-title" id="dev-title">Implementação fácil com API, SDKs e MCP.</h2>
+          <p class="section-lead developers__lead">Integre o seu sistema e o seu agente de IA em poucas linhas.</p>
+        </div>
+
+        <div class="dev-cards reveal" data-reveal>
+          <article class="dev-card">
+            <div class="dev-card__visual u-dot-grid" aria-hidden="true">
+<pre class="code-sample"><span class="code-sample__accent">POST /v1/messages</span>
+{ "receiver": "+5511999999999",
+  "templateName": "lembrete_de_fatura" }
+<span class="code-sample__accent">→ enviada · entregue · lida ✓</span></pre>
+            </div>
+            <h3 class="dev-card__title">API</h3>
+            <p class="dev-card__text">Envie com uma chamada e receba cada evento por webhook.</p>
+            <a class="text-link dev-card__link" href="#">Documentação →</a>
+          </article>
+          <article class="dev-card">
+            <div class="dev-card__visual u-dot-grid" aria-hidden="true">
+              <div class="check-table">
+                <div class="check-table__row">Node<span class="check-table__check">✓</span></div>
+                <div class="check-table__row">Python<span class="check-table__check">✓</span></div>
+                <div class="check-table__row">PHP<span class="check-table__check">✓</span></div>
+                <div class="check-table__row">Ruby<span class="check-table__check">✓</span></div>
+                <div class="check-table__row">Go<span class="check-table__check">✓</span></div>
+              </div>
+            </div>
+            <h3 class="dev-card__title">SDKs</h3>
+            <p class="dev-card__text">Node, Python, PHP, Ruby e Go.</p>
+            <a class="text-link dev-card__link" href="#">Ver SDKs →</a>
+          </article>
+          <article class="dev-card">
+            <div class="dev-card__visual u-dot-grid" aria-hidden="true">
+              <div class="check-table">
+                <div class="check-table__row check-table__row--toggle">Enviar conversas<span class="switch"></span></div>
+                <div class="check-table__row check-table__row--toggle">Ler conversas<span class="switch"></span></div>
+              </div>
+            </div>
+            <h3 class="dev-card__title">MCP</h3>
+            <p class="dev-card__text">Conecte o seu agente de IA para enviar e ler conversas.</p>
+            <a class="text-link dev-card__link" href="#">Ver MCP →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer guides" aria-hidden="true"></div>
+
+    <!-- 10 · Perguntas frequentes -->
+    <section class="section guides faq" id="perguntas" aria-labelledby="perguntas-title">
+      <div class="container faq__layout">
+        <div class="faq__intro reveal" data-reveal>
+          <div>
+            <span class="tag"><span class="tag__index">10</span>Perguntas frequentes</span>
+            <h2 class="section-title faq__title" id="perguntas-title">Antes de pedir o diagnóstico.</h2>
+            <p class="faq__more"><a class="text-link" href="#">Ver todas as dúvidas →</a></p>
+          </div>
+          <div class="faq__ask">
+            <p class="faq__ask-title">Ficou alguma dúvida?</p>
+            <p class="faq__ask-text">Pergunte direto para um especialista. Conversa sem custo e sem compromisso.</p>
+            <a class="button button--primary button--xl" href="#fim">Pedir diagnóstico da operação →</a>
+            <p class="faq__ask-link"><a class="text-link" href="#fim">Falar com um especialista →</a></p>
+          </div>
+        </div>
+
+        <div class="accordion faq__list" data-accordion>
+          <div class="accordion__item is-open">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-1-label">Quanto custa?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-label"><div class="accordion__panel-inner"><p class="accordion__answer">O valor da operação sai na proposta, calculado com o especialista a partir do volume, do time e das integrações. O custo da Meta vem em linha própria na fatura, pelo valor que a Meta cobra.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-label">Quanto a Meta cobra por mensagem?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-label"><div class="accordion__panel-inner"><p class="accordion__answer">US$ 0,0625 por mensagem de marketing e US$ 0,0068 por utilidade, autenticação ou atendimento, pré-pago, convertido no câmbio do dia do depósito, com IOF. As 1.000 primeiras respostas do mês, por número, em conversa aberta pelo cliente, têm tarifa zero da Meta.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-label">Dá para testar antes de contratar?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-label"><div class="accordion__panel-inner"><p class="accordion__answer">A demonstração é combinada com o especialista no seu cenário. Para ver agora como a mensagem chega, a página de demonstração manda um exemplo para o seu WhatsApp em segundos.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-label">Meu número pode ser bloqueado?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-label"><div class="accordion__panel-inner"><p class="accordion__answer">O risco existe e quase sempre vem de lista comprada e spam. A Arara confere as regras antes do envio, tira da lista quem pediu para sair, e acompanha a saúde do número todos os dias. Se a nota começar a cair, o time ajusta o envio com você.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-label">Uso o número que já tenho?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-label"><div class="accordion__panel-inner"><p class="accordion__answer">Na maior parte dos casos, sim. O aparelho continua funcionando junto com a tela da Arara, num recurso chamado coexistência, que é novo e ainda está em ajuste fino, e o especialista confirma o seu caso no diagnóstico.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-label">Já uso Twilio, Zenvia, Blip, Wati ou 360dialog.<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-6-label"><div class="accordion__panel-inner"><p class="accordion__answer">A página de comparação mostra contratação, quem opera a conta, moeda, nota fiscal e suporte de cada um, com o link e a data de cada fato.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-7-label">Preciso de programador?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-7" role="region" aria-labelledby="faq-7-label"><div class="accordion__panel-inner"><p class="accordion__answer">A Arara implanta com o seu time, e a API, os SDKs em Node, Python, PHP, Ruby e Go e o MCP ficam prontos para quando vocês quiserem integrar.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-8-label">Tem fidelidade?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-8" role="region" aria-labelledby="faq-8-label"><div class="accordion__panel-inner"><p class="accordion__answer">O contrato é de 12 meses, com as condições na proposta. Se a disponibilidade ficar abaixo do contratado por mais de três meses seguidos, você encerra sem multa e leva os dados exportados.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-9" id="faq-9-label">Emitem nota fiscal?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
+            <div class="accordion__panel" id="faq-9" role="region" aria-labelledby="faq-9-label"><div class="accordion__panel-inner"><p class="accordion__answer">Sim, no CNPJ da sua empresa, com faturamento a 30 dias, boleto e campo de ordem de compra.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="spacer guides" aria-hidden="true"></div>
+
+    <!-- 11 · Chamada final -->
+    <section class="section guides closing" id="fim" aria-labelledby="fim-title">
+      <canvas class="closing__field" data-closing-field aria-hidden="true"></canvas>
+      <div class="closing__content">
+        <span class="tag"><span class="tag__index">11</span>Diagnóstico da operação</span>
+        <h2 class="closing__title" id="fim-title">Conte o tamanho da sua base <span class="closing__title-accent">e o volume que você quer colocar.<span class="closing__cursor" aria-hidden="true"></span></span></h2>
+        <p class="closing__text">Um especialista responde em até 1 dia útil, olha com você o estado do número e devolve uma proposta com o custo da Meta separado do valor da operação.</p>
+        <div class="closing__actions">
+          <a class="button button--primary button--lg" href="#fim">Pedir diagnóstico da operação →</a>
+          <a class="button button--secondary button--lg" href="#fim">Falar com um especialista</a>
+        </div>
+        <small class="closing__note">Resposta em até 1 dia útil.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer guides-sides">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a href="#topo"><img class="site-footer__logo" src="assets/img/logo.svg" alt="AraraHQ, voltar ao início" width="137" height="26"></a>
+          <p class="site-footer__tagline">A plataforma de comunicação na era da IA.</p>
+          <span class="site-footer__badge">Meta Tech Provider</span>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Produto</h2>
+          <ul class="site-footer__list"><li>Disparos em volume</li><li>WhatsApp</li><li>Voz no WhatsApp</li><li>SMS</li><li>E-mail</li><li>Agentes de IA</li><li>Demonstração</li></ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Desenvolvedores</h2>
+          <ul class="site-footer__list"><li>Documentação</li><li>API</li><li>SDKs</li><li>MCP</li></ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Empresa</h2>
+          <ul class="site-footer__list"><li>Histórias</li><li>Blog</li><li>Status</li><li>Marca</li><li>Sobre</li></ul>
+        </div>
+        <div>
+          <h2 class="site-footer__heading">Legal</h2>
+          <ul class="site-footer__list"><li>Termos de uso</li><li>Privacidade</li><li>Cookies</li><li>LGPD</li><li>SLA</li><li>Preferências de cookies</li></ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>AraraHQ Tecnologia da Informação LTDA · CNPJ 65.945.394/0001-04 · Ourinhos (SP)</span>
+        <nav class="site-footer__social" aria-label="Redes sociais"><a href="#">X</a><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">YouTube</a></nav>
+        <a class="site-footer__top" href="#topo">↑ Voltar ao topo</a>
+      </div>
+    </div>
+    <div class="site-footer__wordmark" aria-hidden="true"><canvas class="site-footer__wordmark-canvas" data-wordmark></canvas></div>
+  </footer>
+</body>
+</html>

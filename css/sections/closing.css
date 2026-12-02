@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Closing (11 · chamada final)
+   Campo de ícones de mensagem nas bordas, com o centro livre para o texto.
+   ========================================================================== */
+
+.closing {
+  z-index: 1;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--guide-line);
+  text-align: center;
+}
+
+.closing__field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.25) 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 46% 52% at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.25) 45%, #000 100%);
+}
+
+.closing__content {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+}
+
+.closing__title {
+  margin-top: 22px;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.closing__title-accent {
+  display: block;
+  color: var(--color-mint);
+}
+
+.closing__cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.82em;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+  background: var(--color-mint);
+  animation: blink 1s steps(1) infinite;
+}
+
+.closing__text {
+  max-width: 600px;
+  margin: 24px auto 32px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.closing__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.closing__note {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+}

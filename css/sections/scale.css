@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Scale (05 · um cliente, 1.003.291 mensagens)
+   O número conta com o scroll e os indicadores entram com as linhas.
+   ========================================================================== */
+
+.scale {
+  height: 320vh;
+  color: var(--color-white);
+  background:
+    linear-gradient(180deg, var(--color-bg) 0%, rgba(5, 10, 11, 0.55) 14%, rgba(5, 10, 11, 0.55) 86%, var(--color-bg) 100%),
+    url("../../assets/img/plumagem.webp") center / cover var(--color-bg);
+}
+
+.scale__sticky {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: var(--nav-height);
+}
+
+.scale__number {
+  font-size: clamp(88px, 13.5vw, 210px);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.scale__caption {
+  max-width: 380px;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.5;
+  font-weight: 400;
+  text-align: center;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.scale__caption-word {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.scale__caption-word.is-shown {
+  opacity: 1;
+}
+
+.scale__caption-highlight {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(238, 245, 245, 0.14);
+  color: var(--color-white);
+  transition: opacity 0.4s;
+}
+
+.scale__source {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--color-text-soft);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.scale__source.is-visible {
+  opacity: 1;
+}
+
+.scale__source .text-link {
+  margin-left: 10px;
+}
+
+/* Indicadores ---------------------------------------------------------------------- */
+
+.kpis {
+  --line-progress: 0;
+  position: relative;
+  width: var(--guide-span);
+  margin-top: clamp(56px, 9vh, 96px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.kpis::before,
+.kpis::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--guide-line);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--line-progress));
+}
+
+.kpis::before {
+  top: 0;
+}
+
+.kpis::after {
+  bottom: 0;
+}
+
+.kpis__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--guide-line);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.kpis__item {
+  padding: 28px 28px 30px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s, transform 0.6s var(--ease-soft);
+}
+
+.kpis__item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.kpis__value {
+  display: block;
+  font-size: clamp(32px, 3vw, 44px);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-mint);
+}
+
+.kpis__label {
+  display: block;
+  max-width: 200px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-soft);
+}
+
+/* no celular a cena estática não precisa ocupar a tela inteira */
+.is-mobile .scale__sticky {
+  min-height: 0;
+}
+
+@media (max-width: 760px) {
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 24px;
+  }
+
+  .kpis__divider {
+    display: none;
+  }
+
+  .kpis__item:not(:first-child) {
+    padding-left: 16px;
+  }
+}

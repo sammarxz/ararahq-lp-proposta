@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Shortcuts (02 · antes da Arara)
+   O card do número passa pelos três atalhos e leva o carimbo de cada um.
+   ========================================================================== */
+
+.shortcuts {
+  height: 460vh;
+  background:
+    linear-gradient(rgba(5, 10, 11, 0.86), rgba(5, 10, 11, 0.93)),
+    url("../../assets/img/plumagem.webp") center / cover var(--color-bg);
+}
+
+.shortcuts .split__lead {
+  margin-top: 18px;
+}
+
+.shortcuts .stage-badge {
+  transform: translate(-50%, -8px);
+  opacity: 0;
+}
+
+/* Card do número, com duas folhas empilhadas atrás ------------------------------ */
+
+.number-card {
+  position: relative;
+  width: 420px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.number-card::before,
+.number-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--color-surface-3);
+  box-shadow: var(--ring-card);
+}
+
+.number-card::before {
+  opacity: 0.55;
+  transform: translate(14px, 14px) rotate(2deg);
+}
+
+.number-card::after {
+  opacity: 0.8;
+  transform: translate(7px, 7px) rotate(1deg);
+}
+
+.number-card__sheet {
+  z-index: 2;
+  box-shadow:
+    var(--ring),
+    0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  transition: filter 0.5s;
+}
+
+.number-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.number-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-teal-deep);
+  box-shadow: var(--ring);
+  color: var(--color-mint);
+  font: 600 14px var(--font-sans);
+}
+
+.number-card__company {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.number-card__channel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.number-card__channel::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-live);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+.number-card__platform {
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.number-card__number {
+  margin: 18px 0 8px;
+  font: 500 clamp(24px, 2.1vw, 30px) var(--font-mono);
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.number-card__status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+
+.number-card__status.is-bad {
+}
+
+.number-card .window__section {
+  position: relative;
+}
+
+/* Medidor de qualidade */
+.quality-meter {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+  transition: opacity 0.35s;
+}
+
+.quality-meter__band {
+  height: 6px;
+  border-radius: 2px;
+}
+
+.quality-meter__band:nth-child(1) { background: var(--color-teal); }
+.quality-meter__band:nth-child(2) { background: var(--color-gold-deep); }
+.quality-meter__band:nth-child(3) { background: var(--color-gold); }
+
+.quality-meter__needle {
+  position: absolute;
+  top: -6px;
+  left: 16%;
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--color-white);
+  box-shadow: 0 0 0 3px var(--color-surface-2);
+  transform: translateX(-50%);
+}
+
+.quality-meter--card .quality-meter__needle {
+  top: -7px;
+  box-shadow: 0 0 0 3px var(--color-surface-3);
+}
+
+.quality-meter-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 7px;
+  font: var(--font-label);
+  color: var(--color-text-subtle);
+  transition: opacity 0.35s;
+}
+
+.quality-meter-labels span:nth-child(2) { text-align: center; }
+.quality-meter-labels span:nth-child(3) { text-align: right; }
+
+.number-card__no-access {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface-1);
+  color: var(--color-text-subtle);
+  font: 500 12px var(--font-mono);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+/* Envios dos últimos 7 dias */
+.sparkline {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 46px;
+  margin-top: 10px;
+  padding-top: 2px;
+  background: repeating-linear-gradient(0deg, transparent 0 11px, #11201f 11px 12px);
+}
+
+.sparkline__bar {
+  flex: 1;
+  height: 40%;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-teal);
+  transition: height 0.35s var(--ease-soft), background 0.3s;
+}
+
+.sparkline.is-bad .sparkline__bar {
+  background: var(--color-gold);
+}
+
+/* Modelo de mensagem */
+.number-card__same {
+  font: var(--font-label);
+  color: var(--color-gold);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.template-preview {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 12px 12px 12px 4px;
+}
+
+.template-preview__line {
+  display: block;
+  height: 6px;
+  margin: 6px 0;
+  border-radius: 3px;
+  background: var(--color-border-strong);
+}
+
+.template-preview__line--long { width: 86%; }
+.template-preview__line--short { width: 64%; }
+
+.template-preview__button {
+  display: block;
+  margin-top: 10px;
+  padding: 7px;
+  border-radius: 8px;
+  box-shadow: var(--ring);
+  color: var(--color-mint);
+  font: 500 11px var(--font-sans);
+  text-align: center;
+}
+
+/* Contatos de lista comprada caindo sobre o card */
+.number-card__rain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.number-card__drop {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-text-subtle);
+  opacity: 0;
+}
+
+/* Carimbo */
+.stamp {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 48%;
+  padding: 12px 20px;
+  border: 3px solid var(--color-gold);
+  border-radius: 8px;
+  background: rgba(5, 10, 11, 0.9);
+  color: var(--color-gold);
+  font: 600 22px var(--font-sans);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-9deg) scale(2.2);
+  transition: opacity 0.15s ease-in, transform 0s 0.15s;
+}
+
+.stamp.is-on {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-9deg) scale(1);
+  transition: transform 0.32s var(--ease-stamp), opacity 0.12s;
+}
