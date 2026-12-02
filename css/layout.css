@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Layout
+   Container, linhas-guia, meio-tom e o layout das seções divididas
+   (texto de um lado, palco com o card do outro).
+   ========================================================================== */
+
+.container {
+  width: var(--container);
+  margin: 0 auto;
+}
+
+/* Seções -------------------------------------------------------------------- */
+
+.section {
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Linhas-guia: bordas do container, divisa no topo da seção e cruzes nas
+   interseções. Ficam acima do conteúdo para nunca serem cobertas pelos palcos. */
+.guides::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-top: 1px solid var(--guide-line);
+  background: var(--guide-sides);
+}
+
+.guides::after,
+.guides-cross::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 13px;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--guide-crosses);
+}
+
+.guides--plain::after {
+  content: none;
+}
+
+/* Só as bordas laterais, sem divisa no topo */
+.guides-sides::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--guide-sides);
+}
+
+/* Separador vazio entre seções */
+.spacer {
+  position: relative;
+  height: clamp(140px, 16vw, 220px);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+/* Meio-tom interativo ---------------------------------------------------------
+   O canvas é criado pelo JS; --halftone-origin diz de qual canto o campo nasce. */
+
+.halftone {
+  position: absolute;
+  z-index: 0;
+  width: min(420px, 34vw);
+  height: min(320px, 30vw);
+  pointer-events: none;
+}
+
+.halftone__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.halftone--top-left {
+  --halftone-origin: 0% 0%;
+  left: 0;
+  top: 0;
+}
+
+.halftone--top-right {
+  --halftone-origin: 100% 0%;
+  right: 0;
+  top: 0;
+}
+
+.halftone--bottom-left {
+  --halftone-origin: 0% 100%;
+  left: 0;
+  bottom: 0;
+}
+
+.halftone--bottom-right {
+  --halftone-origin: 100% 100%;
+  right: 0;
+  bottom: 0;
+}
+
+.halftone--mid-left {
+  --halftone-origin: 0% 40%;
+  left: 0;
+  top: 8%;
+  height: min(460px, 40vw);
+}
+
+.halftone--mid-right {
+  --halftone-origin: 100% 40%;
+  right: 0;
+  top: 8%;
+  height: min(460px, 40vw);
+}
+
+/* Seção dividida ---------------------------------------------------------------
+   A seção é alta e o conteúdo fica preso (sticky) enquanto o scroll avança a cena.
+   --split-start / --split-end: recuo até a linha-guia de cada lado da coluna de texto. */
+
+.split {
+  --split-start: calc(-1 * var(--guide-edge));
+  --split-end: calc(var(--split-gap) / -2);
+  --split-pad-start: var(--guide-edge);
+  --split-pad-end: calc(var(--split-gap) / 2);
+}
+
+.split--reverse {
+  --split-start: calc(var(--split-gap) / -2);
+  --split-end: calc(-1 * var(--guide-edge));
+  --split-pad-start: calc(var(--split-gap) / 2);
+  --split-pad-end: var(--guide-edge);
+}
+
+.split__sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: var(--container);
+  height: 100vh;
+  height: 100svh;
+  margin: 0 auto;
+  padding: 100px 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--split-gap);
+}
+
+/* divisória entre o texto e o palco */
+.split__sticky::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--guide-line);
+  pointer-events: none;
+}
+
+.split__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(24px, 4vh, 40px);
+  min-height: 0;
+  height: 100%;
+}
+
+.split__title {
+  margin-top: 18px;
+  font-size: clamp(30px, 2.8vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.split__title-accent {
+  color: var(--color-mint);
+}
+
+.split__lead {
+  margin-top: 16px;
+  max-width: 460px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+/* Palco: ocupa o espaço inteiro entre a divisória e a linha-guia,
+   começando na divisa da seção (atrás do nav quando a cena está presa). */
+.split__stage {
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+  margin: -100px var(--split-end-stage, calc(-1 * var(--guide-edge))) -40px var(--split-start-stage, calc(var(--split-gap) / -2));
+  padding: 140px 24px 24px;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  overflow: hidden;
+}
+
+.split--reverse .split__stage {
+  order: -1;
+  --split-start-stage: calc(-1 * var(--guide-edge));
+  --split-end-stage: calc(var(--split-gap) / -2);
+}
+
+.split__stage-body {
+  position: relative;
+  width: 460px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* Chamada no pé da coluna de texto, encostada na divisória e na linha-guia */
+.split__cta {
+  margin: auto var(--split-end) -40px var(--split-start);
+  padding: 28px var(--split-pad-end) 32px var(--split-pad-start);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 1px solid var(--guide-line);
+  background: var(--color-surface-1);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.split__cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.split__cta-note {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 1000px) {
+  .split__sticky {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 84px;
+  }
+
+  .split__sticky::before {
+    display: none;
+  }
+
+  .split__content {
+    height: auto;
+    gap: 12px;
+  }
+
+  .split__lead {
+    display: none;
+  }
+
+  .split__stage {
+    margin: 0;
+    padding-top: 76px;
+  }
+
+  .split--reverse .split__stage {
+    order: 0;
+  }
+
+  .split__cta {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .split__cta--wide-only {
+    display: none;
+  }
+}
+
+/* Modo estático (celular ou movimento reduzido): as cenas não ficam presas */
+.is-static .split,
+.is-static .scroll-scene {
+  height: auto;
+}
+
+.is-static .split__sticky,
+.is-static .scroll-scene__sticky {
+  position: relative;
+  height: auto;
+  min-height: 100vh;
+}
+
+.is-mobile .split__sticky {
+  min-height: 0;
+  padding-top: 72px;
+  padding-bottom: 56px;
+  row-gap: 28px;
+}
+
+.is-mobile .split__stage {
+  align-self: start;
+  margin: 0 calc(-1 * var(--guide-edge));
+  padding: 76px 12px 0;
+}
+
+.split__cta-row--spaced {
+  margin-top: 6px;
+}

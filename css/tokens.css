@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Tokens
+   Cores, tipografia, espaçamento e curvas usadas em toda a página.
+   ========================================================================== */
+
+:root {
+  /* Superfícies (do mais escuro para o mais claro) */
+  --color-bg: #050a0b;
+  --color-surface-1: #081012;
+  --color-surface-stage: #091315;
+  --color-surface-2: #0b1416;
+  --color-surface-3: #0e191c;
+  --color-surface-4: #101c1f;
+
+  /* Bordas */
+  --color-border: #17262a;
+  --color-border-card: #1a2c30;
+  --color-border-strong: #2d4246;
+
+  /* Texto */
+  --color-text: #eef5f5;
+  --color-text-soft: #c9d6d8;
+  --color-text-muted: #a7b6b8;
+  --color-text-subtle: #7f9194;
+  --color-ink: #0a1414;
+  --color-white: #fff;
+
+  /* Marca */
+  --color-teal: #1c99a7;
+  --color-teal-strong: #136f7a;
+  --color-teal-deep: #0a3a42;
+  --color-mint: #9be8ea;
+  --color-gold: #f3b64b;
+  --color-gold-deep: #d99a2b;
+  --color-live: #4cc47f;
+
+  /* Tons translúcidos recorrentes */
+  --color-teal-tint: rgba(28, 153, 167, 0.14);
+  --color-teal-ring: rgba(155, 232, 234, 0.22);
+  --color-gold-tint: rgba(243, 182, 75, 0.12);
+  --color-gold-ring: rgba(243, 182, 75, 0.3);
+
+  /* Bordas desenhadas por dentro (box-shadow), sem mexer no tamanho da caixa */
+  --ring: inset 0 0 0 1px var(--color-border);
+  --ring-strong: inset 0 0 0 1px var(--color-border-strong);
+  --ring-card: inset 0 0 0 1px var(--color-border-card);
+  --ring-active: inset 0 0 0 1px var(--color-teal);
+  --ring-teal: inset 0 0 0 1px var(--color-teal-ring);
+  --ring-gold: inset 0 0 0 1px var(--color-gold-ring);
+
+  /* Linhas-guia do layout */
+  --guide-line: rgba(155, 232, 234, 0.11);
+  --guide-cross: rgba(238, 245, 245, 0.5);
+
+  /* Tipografia */
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-label: 500 10px var(--font-mono);
+
+  /* Grid da página.
+     --vw recebe a largura real do viewport via JS (sem a barra de rolagem). */
+  --vw: 100vw;
+  --page-margin: clamp(20px, 6vw, 120px);
+  --container: min(1280px, calc(var(--vw) - 2 * var(--page-margin)));
+  --guide-x: max(10px, calc((var(--vw) - var(--container)) / 2 - 28px));
+  --guide-edge: calc((var(--vw) - var(--container)) / 2 - var(--guide-x));
+  --guide-span: calc(var(--vw) - 2 * var(--guide-x));
+  --split-gap: clamp(32px, 4.5vw, 72px);
+  --nav-height: 64px;
+
+  /* Curvas */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-stamp: cubic-bezier(0.5, 1.8, 0.5, 1);
+
+  /* Camadas das linhas-guia: bordas do container e cruzes nas interseções */
+  --guide-sides:
+    linear-gradient(var(--guide-line), var(--guide-line)) left var(--guide-x) top 0 / 1px 100% no-repeat,
+    linear-gradient(var(--guide-line), var(--guide-line)) right var(--guide-x) top 0 / 1px 100% no-repeat;
+  --guide-crosses:
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left calc(var(--guide-x) - 6px) top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left var(--guide-x) top 0 / 1px 13px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right calc(var(--guide-x) - 6px) top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right var(--guide-x) top 0 / 1px 13px no-repeat;
+
+  /* Fundo pontilhado dos palcos */
+  --dot-grid: radial-gradient(circle at 1px 1px, rgba(155, 232, 234, 0.08) 1px, transparent 1.2px);
+  --dot-grid-size: 22px 22px;
+}
