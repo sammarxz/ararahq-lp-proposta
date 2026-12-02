@@ -67,7 +67,7 @@ export function createDotWordmark(canvas, { isStatic }) {
     points.forEach(([x, y, seed]) => {
       const twinkle = 0.5 + 0.5 * Math.sin(time / TWINKLE_PERIOD + seed * 40);
       const lit = Math.max(0, 1 - Math.abs(x - band) / (width * 0.08));
-      const alpha = 0.1 + 0.12 * twinkle + 0.6 * lit;
+      const alpha = 0.16 + 0.14 * twinkle + 0.6 * lit;
       ctx.fillStyle = lit > 0.05 ? `rgba(155, 232, 234, ${alpha})` : `rgba(28, 153, 167, ${alpha})`;
       ctx.beginPath();
       ctx.arc(x, y, step * 0.28, 0, Math.PI * 2);
@@ -81,13 +81,14 @@ export function createDotWordmark(canvas, { isStatic }) {
     requestAnimationFrame(tick);
   }
 
-  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-  fontsReady.then(() => {
+  const brandFont = document.fonts
+    ? document.fonts.load(`${FONT_WEIGHT} 100px Geist`).catch(() => {})
+    : Promise.resolve();
+
+  brandFont.then(() => {
     build();
-    if (isStatic) {
-      paint(0);
-      return;
-    }
+    paint(performance.now());
+    if (isStatic) return;
     new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         running = entry.isIntersecting;
@@ -96,8 +97,11 @@ export function createDotWordmark(canvas, { isStatic }) {
     }).observe(canvas);
   });
 
+  let lastWidth = window.innerWidth;
   window.addEventListener('resize', () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
     build();
-    if (!running) paint(0);
+    if (!running) paint(performance.now());
   });
 }
