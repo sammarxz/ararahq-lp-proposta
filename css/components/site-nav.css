@@ -20,6 +20,20 @@
   background: var(--color-bg);
 }
 
+/* progresso de leitura: linha na base do nav que cresce com o scroll */
+.site-nav__progress {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 /* bordas do container */
 .site-nav::before {
   content: "";
