@@ -44,6 +44,10 @@
   border-radius: 999px;
   font-size: 13px;
   font-weight: 500;
+  /* entra antes do título, abrindo a sequência do hero */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise-in 0.7s var(--ease-soft) forwards;
 }
 
 .hero__eyebrow::before {
