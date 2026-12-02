@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Window (mockups de produto dentro dos palcos)
+   Card escuro, barra de janela, pílula de status, notificação flutuante
+   e pilha de avatares.
+   ========================================================================== */
+
+.window {
+  position: relative;
+  padding: 22px 24px 24px;
+  border-radius: 20px;
+  background: var(--color-surface-3);
+  color: var(--color-text);
+  box-shadow:
+    var(--ring-card),
+    0 30px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+.window__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -22px -24px 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 20px 20px 0 0;
+  background: var(--color-surface-2);
+  font: 500 11px var(--font-mono);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.window__dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f3236;
+}
+
+.window__dot:first-child {
+  margin-right: 2px;
+}
+
+.window__path {
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window__path-current {
+  color: var(--color-text-soft);
+  font-weight: 500;
+}
+
+.window__shortcut {
+  margin-left: auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: var(--ring-strong);
+  color: var(--color-text-muted);
+  font: var(--font-label);
+}
+
+.window__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.window__eyebrow {
+  display: block;
+  font: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+.window__name {
+  display: block;
+  margin-top: 6px;
+  font: 500 18px var(--font-mono);
+  color: var(--color-white);
+}
+
+/* Bloco interno com rótulo no topo, separado por linha tracejada */
+.window__section {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.window__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
+/* Pílula de status --------------------------------------------------------- */
+
+.status-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  color: var(--color-text-subtle);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.status-pill--ok {
+}
+
+.status-pill--bad {
+}
+
+.status-pill--off {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+/* Notificação flutuante ----------------------------------------------------- */
+
+.toast {
+  position: absolute;
+  z-index: 6;
+  right: -40px;
+  top: -52px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 272px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--color-surface-4);
+  box-shadow:
+    var(--ring-strong),
+    0 18px 40px -12px rgba(0, 0, 0, 0.75);
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
+  transition: opacity 0.16s ease-in, transform 0.2s ease-in;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.28s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.toast__icon {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(243, 182, 75, 0.14);
+  color: var(--color-gold);
+  font: 600 13px var(--font-sans);
+}
+
+.toast--ok .toast__icon {
+  background: rgba(28, 153, 167, 0.16);
+  color: var(--color-mint);
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.toast__text {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.toast__time {
+  font: var(--font-label);
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .toast {
+    left: 8px;
+    right: 8px;
+    top: -8px;
+    width: auto;
+  }
+}
+
+.is-mobile .toast {
+  display: none;
+}
+
+/* Pilha de avatares --------------------------------------------------------- */
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.avatar-stack__list {
+  display: flex;
+}
+
+.avatar-stack__item {
+  width: 22px;
+  height: 22px;
+  margin-left: -6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px var(--color-surface-3);
+  color: var(--color-ink);
+  font: 600 9px var(--font-sans);
+}
+
+.avatar-stack__label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: var(--font-label);
+  color: var(--color-text-subtle);
+}
+
+.avatar-stack__label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+
+/* Lista de verificação (check redondo que acende) --------------------------- */
+
+.checklist {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-text-subtle);
+  transition: color 0.3s;
+}
+
+.checklist__mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--ring);
+  font-size: 11px;
+  color: transparent;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.checklist__item.is-on {
+  color: var(--color-text);
+}
+
+.checklist__item.is-on .checklist__mark {
+  background: var(--color-mint);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+/* Etapas no topo do card (Antes / No envio / ...) ---------------------------- */
+
+.window-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.window-steps__item {
+  padding-top: 8px;
+  border-top: 2px solid var(--color-border);
+  font: var(--font-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+  transition: color 0.35s, border-color 0.35s;
+}
+
+.window-steps__item.is-done {
+  border-color: var(--color-teal);
+}
+
+.window-steps__item.is-active {
+  border-color: var(--color-mint);
+  color: var(--color-mint);
+}
+
+/* Painéis que se revezam dentro do card -------------------------------------- */
+
+.window-panels {
+  position: relative;
+  height: 330px;
+  margin-top: 16px;
+}
+
+.window-panels__panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.18s ease-in, transform 0.22s ease-in;
+}
+
+.window-panels__panel.is-past {
+  transform: translateY(-12px);
+}
+
+.window-panels__panel.is-active {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s 0.06s var(--ease-soft), transform 0.5s 0.06s var(--ease-soft);
+}
+
+.window-panels__panel .window__section {
+  margin-top: 0;
+  padding-top: 14px;
+}
+
+.window-panels__panel .window__section + .window__section {
+  margin-top: 16px;
+}
+
+/* Cores de legenda (quadradinhos, bolinhas e avatares) */
+.swatch-teal { background: var(--color-teal); }
+.swatch-mint { background: var(--color-mint); }
+.swatch-gold { background: var(--color-gold); }
+.swatch-gray { background: #5f7174; }

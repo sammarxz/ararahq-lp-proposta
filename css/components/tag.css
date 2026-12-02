@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Tag (rótulo numerado das seções) e títulos de seção
+   ========================================================================== */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tag__index {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-teal-deep);
+  color: var(--color-mint);
+  font: 500 11px var(--font-mono);
+}
+
+.section-title {
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.section-lead {
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Cabeçalho centralizado (tag, título e texto de apoio) */
+.section-head {
+  text-align: center;
+}
+
+.section-head .section-title {
+  max-width: 760px;
+  margin: 20px auto 0;
+}

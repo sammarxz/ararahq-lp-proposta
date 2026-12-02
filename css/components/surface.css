@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Surface
+   Caixa escura com borda interna, repetida em campos, trilhas, chips e
+   rótulos. Fica agrupada aqui, como um mixin: cada componente declara só o
+   que tem de próprio (e pode sobrescrever o fundo nos seus estados).
+   ========================================================================== */
+
+/* Caixa escura com borda interna (campos, trilhas, chips, rótulos) */
+.site-footer__badge,
+.stage-badge,
+.tag,
+.status-pill,
+.reading__time,
+.hero__eyebrow,
+.hero__highlight,
+.chips__item,
+.typed-form__value,
+.call,
+.proposal,
+.workdays__day,
+.meter-track,
+.lanes__track,
+.week__day,
+.pauses__item,
+.usage-bar,
+.tiers__step,
+.template-preview {
+  background: var(--color-surface-4);
+  box-shadow: var(--ring);
+}

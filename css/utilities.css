@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Utilities
+   Tons compartilhados e helpers de fundo. Carregado depois dos componentes
+   para que os tons valham sobre o estilo base de cada um.
+   ========================================================================== */
+
+/* Tom positivo: fundo teal translúcido, texto menta */
+.step-list__highlight,
+.status-pill--ok,
+.number-card__status {
+  background: var(--color-teal-tint);
+  color: var(--color-mint);
+  box-shadow: var(--ring-teal);
+}
+
+/* Tom de alerta: fundo dourado translúcido, texto dourado */
+.step-list__flag,
+.status-pill--bad,
+.number-card__status.is-bad {
+  background: var(--color-gold-tint);
+  color: var(--color-gold);
+  box-shadow: var(--ring-gold);
+}
+
+/* Fundo pontilhado dos palcos */
+.u-dot-grid {
+  background: var(--dot-grid) var(--color-surface-stage);
+  background-size: var(--dot-grid-size);
+}

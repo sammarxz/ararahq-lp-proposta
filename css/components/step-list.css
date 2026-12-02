@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Step list
+   Lista numerada que acompanha a cena: o item ativo abre a descrição.
+   As linhas encostam na linha-guia e na divisória (--split-start/--split-end).
+   ========================================================================== */
+
+.step-list {
+  margin-left: var(--split-start);
+  margin-right: var(--split-end);
+  border-top: 1px solid var(--guide-line);
+}
+
+.step-list__item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  padding: 16px var(--split-pad-end) 16px var(--split-pad-start);
+  border-bottom: 1px solid var(--guide-line);
+  opacity: 0.38;
+  transition: opacity 0.5s;
+}
+
+.step-list__item.is-active,
+.step-list__item.is-done {
+  opacity: 1;
+}
+
+.step-list__number {
+  padding-top: 4px;
+  font: 500 13px var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.step-list__item.is-active .step-list__number {
+  color: var(--color-mint);
+}
+
+.step-list__title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.step-list--large .step-list__title {
+  font-size: 18px;
+}
+
+/* Selo que aparece quando o passo termina (ex.: "Banimento") */
+.step-list__flag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 500 12px var(--font-sans);
+  font-style: normal;
+  vertical-align: 2px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.3s, transform 0.5s var(--ease-out);
+}
+
+.step-list__item.is-done .step-list__flag {
+  opacity: 1;
+  transform: none;
+}
+
+/* Destaque fixo ao lado do título */
+.step-list__highlight {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 500 11px var(--font-sans);
+  font-style: normal;
+  vertical-align: 2px;
+}
+
+.step-list__detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-soft);
+}
+
+.step-list__detail-inner {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.step-list__item.is-active .step-list__detail {
+  grid-template-rows: 1fr;
+}
+
+.step-list__item.is-active .step-list__detail-inner,
+.step-list__item.is-active .step-list__sub {
+  padding-top: 8px;
+}
+
+.step-list__sub {
+  display: block;
+  margin-top: 10px;
+}
+
+.step-list__sub-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.step-list__sub-text {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1000px) {
+  .step-list {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .step-list__item {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .step-list__detail {
+    display: none;
+  }
+}
+
+.step-list__title--inline {
+  display: inline;
+}

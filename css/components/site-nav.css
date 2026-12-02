@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Site nav
+   Transparente no topo da página; ganha fundo ao rolar (.is-solid).
+   ========================================================================== */
+
+.site-nav {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  color: var(--color-text);
+  background: transparent;
+  border-bottom: 1px solid var(--guide-line);
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.site-nav.is-solid {
+  background: var(--color-bg);
+}
+
+/* bordas do container */
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--guide-sides);
+}
+
+/* cruzes no encontro com a linha de baixo */
+.site-nav::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 13px;
+  pointer-events: none;
+  background: var(--guide-crosses);
+}
+
+.site-nav__inner {
+  height: 100%;
+  width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.site-nav__logo {
+  display: block;
+  width: auto;
+  height: 26px;
+}
+
+.site-nav__links {
+  display: flex;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  white-space: nowrap;
+}
+
+.site-nav__link {
+  transition: color 150ms, opacity 150ms;
+}
+
+.site-nav__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .site-nav__link:hover {
+    color: var(--color-text);
+  }
+}
+
+@media (max-width: 1100px) {
+  .site-nav__links {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-nav__link--login,
+  .site-nav__cta-label--long {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .site-nav__cta-label--short {
+    display: none;
+  }
+}

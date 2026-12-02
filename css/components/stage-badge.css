@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Stage badge
+   Rótulo no topo do palco que diz em que passo a cena está.
+   ========================================================================== */
+
+.stage-badge {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 88px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.stage-badge__key {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Badge que entra e troca de texto junto com a cena (transform via JS) */
+.stage-badge--animated {
+  transition: opacity 0.35s, transform 0.5s var(--ease-soft);
+}
+
+@media (max-width: 1000px) {
+  .stage-badge {
+    top: 24px;
+  }
+}
