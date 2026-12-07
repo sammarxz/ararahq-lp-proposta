@@ -1,7 +1,8 @@
 /* ==========================================================================
    Agents (07 · agentes de IA)
-   Uma conversa que avança: atende, cobra com Pix, agenda e passa para o time.
-   Os balões reaproveitam os de .inbox__message.
+   A conversa avança no celular do cliente: atende, cobra com Pix, agenda e
+   passa para o time. O resumo da passagem aparece fora do celular, porque é
+   o que o time vê, não o cliente.
    ========================================================================== */
 
 .agents {
@@ -9,22 +10,6 @@
 }
 
 /* Conversa: as linhas novas entram por baixo e empurram as antigas para cima */
-.agent-chat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  height: 380px;
-  margin: 16px -8px 0;
-  padding: 0 8px;
-  overflow: hidden;
-  font-size: 13px;
-  text-align: left;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 56px);
-  mask-image: linear-gradient(to bottom, transparent, #000 56px);
-}
-
 .agent-chat__item {
   display: none;
   flex-shrink: 0;
@@ -33,14 +18,6 @@
 .agent-chat__item.is-visible {
   display: block;
   animation: chat-line-in 0.35s var(--ease-out) both;
-}
-
-.agent-chat__item.inbox__event.is-visible {
-  display: flex;
-}
-
-.agent-chat__item--wide {
-  max-width: 86%;
 }
 
 @keyframes chat-line-in {
@@ -122,18 +99,36 @@
   box-shadow: none;
 }
 
-/* Resumo entregue ao time na passagem */
+/* Resumo entregue ao time: um card do painel interno, por cima do celular,
+   cobrindo só as mensagens antigas */
 .handoff-note {
-  align-self: center;
-  width: 86%;
+  position: absolute;
+  top: 196px;
+  right: -56px;
+  z-index: 2;
+  width: 236px;
   padding: 12px 14px;
-  border-radius: 10px;
-  background: var(--color-surface-2);
-  box-shadow: var(--ring);
+  border-radius: 12px;
+  background: var(--color-surface-3);
+  box-shadow:
+    var(--ring-card),
+    0 24px 48px -20px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.handoff-note.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .handoff-note__title {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-bottom: 6px;
   font: var(--font-label);
   letter-spacing: 0.06em;
@@ -149,4 +144,23 @@
   font-size: 12px;
   line-height: 1.4;
   list-style: disc;
+}
+
+.agents .split__stage-body {
+  width: 400px;
+}
+
+/* Notificação por cima do canto do celular, acima do resumo */
+.agents .toast {
+  top: 92px;
+  left: -56px;
+  right: auto;
+}
+
+@media (max-width: 600px) {
+  .handoff-note {
+    position: static;
+    width: auto;
+    margin: 16px 8px 0;
+  }
 }

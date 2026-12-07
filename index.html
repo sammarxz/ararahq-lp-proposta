@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/components/tag.css">
   <link rel="stylesheet" href="css/components/site-nav.css">
   <link rel="stylesheet" href="css/components/inbox-mock.css">
+  <link rel="stylesheet" href="css/components/phone.css">
   <link rel="stylesheet" href="css/components/window.css">
   <link rel="stylesheet" href="css/components/step-list.css">
   <link rel="stylesheet" href="css/components/stage-badge.css">
@@ -634,62 +635,73 @@
           <div class="stage-badge"><span class="stage-badge__key" data-ref="badgeKey">01</span><span data-ref="badgeLabel">Atendimento</span></div>
           <div class="split__stage-body" data-ref="cards">
             <div class="toast" data-ref="toast"><span class="toast__icon">!</span><div class="toast__body"><span class="toast__title"></span><span class="toast__text"></span></div><span class="toast__time">agora</span></div>
-            <div class="window">
-              <div class="window__bar"><span class="window__dot"></span><span class="window__dot"></span><span class="window__dot"></span><span class="window__path">Conversas / <span class="window__path-current">Carla Dias</span></span><span class="window__shortcut">⌘K</span></div>
-              <div class="window__header"><div><span class="window__eyebrow">Agente de atendimento</span><span class="window__name">loja_aurora</span></div><span class="status-pill status-pill--ok" data-ref="status">Agente</span></div>
-              <div class="window-steps"><span class="window-steps__item" data-ref="tab">Atende</span><span class="window-steps__item" data-ref="tab">Cobra</span><span class="window-steps__item" data-ref="tab">Agenda</span><span class="window-steps__item" data-ref="tab">Passa</span></div>
-              <ol class="agent-chat">
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="0.06"><p>Oi! Quero saber do meu pedido 4821.</p><span class="inbox__stamp">10:31</span></li>
-                <li class="agent-chat__item inbox__message inbox__message--out" data-ref="line" data-at="0.32">
-                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
-                  <p>Oi, Carla! O pedido 4821 saiu hoje às 9h e chega amanhã até as 18h.</p>
-                  <span class="inbox__stamp">10:31 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="0.7"><p>Ótimo. Tenho uma parcela em aberto, né?</p><span class="inbox__stamp">10:32</span></li>
-
-                <li class="agent-chat__item inbox__message inbox__message--out agent-chat__item--wide" data-ref="line" data-at="1.08">
-                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
-                  <p>Tem sim, a de dezembro. Gerei o Pix para você:</p>
-                  <div class="pix-charge">
-                    <span class="pix-charge__qr"></span>
-                    <div class="pix-charge__body"><span class="pix-charge__label">Pix · vence hoje</span><strong class="pix-charge__amount">R$ 189,90</strong><span class="pix-charge__code">00020126…br.gov.bcb.pix</span></div>
-                    <span class="status-pill" data-ref="pixStatus">Aguardando</span>
+            <div class="phone">
+              <div class="phone__screen">
+                <div class="phone__status-bar"><span>10:47</span><span class="phone__island"></span><span class="phone__signal"><i></i><i></i><i></i><i></i></span></div>
+                <div class="chat-app__header">
+                  <svg class="chat-app__back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+                  <span class="chat-app__avatar">A</span>
+                  <div class="chat-app__contact">
+                    <span class="chat-app__name">Loja Aurora <svg class="chat-app__verified" viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1.2-3-1.2-3 2.8-1.6.9-3.1 3.2.3z"/><path class="chat-app__verified-check" d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span>
+                    <span class="chat-app__presence" data-ref="status">online</span>
                   </div>
-                  <span class="inbox__stamp">10:32 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="1.48"><p>Pago!</p><span class="inbox__stamp">10:42</span></li>
-                <li class="agent-chat__item inbox__message inbox__message--out" data-ref="line" data-at="1.74">
-                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
-                  <p>Recebido. Pagamento confirmado às 10:42.</p>
-                  <span class="inbox__stamp">10:42 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
+                </div>
+                <ol class="chat-app__messages agent-chat">
+                  <li class="chat-app__day">Hoje</li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="0.06"><p>Oi! Quero saber do meu pedido 4821.</p><span class="chat-bubble__stamp">10:31 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received" data-ref="line" data-at="0.32" data-from="business">
+                    <span class="chat-bubble__author">Agente Aurora · IA</span>
+                    <p>Oi, Carla! O pedido 4821 saiu hoje às 9h e chega amanhã até as 18h.</p>
+                    <span class="chat-bubble__stamp">10:31</span>
+                  </li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="0.7"><p>Ótimo. Tenho uma parcela em aberto, né?</p><span class="chat-bubble__stamp">10:32 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
 
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="2.06"><p>Vocês montam o armário em casa?</p><span class="inbox__stamp">10:43</span></li>
-                <li class="agent-chat__item inbox__message inbox__message--out agent-chat__item--wide" data-ref="line" data-at="2.28">
-                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
-                  <p>Montamos. Estes são os horários livres:</p>
-                  <div class="time-slots"><span class="time-slots__item" data-ref="slot">Qui · 14h</span><span class="time-slots__item">Qui · 16h</span><span class="time-slots__item">Sex · 10h</span></div>
-                  <span class="inbox__stamp">10:43 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="2.52"><p>Quinta às 14h.</p><span class="inbox__stamp">10:44</span></li>
-                <li class="agent-chat__item inbox__message inbox__message--out" data-ref="line" data-at="2.76">
-                  <span class="inbox__author"><svg class="inbox__icon"><use href="#icon-bot"/></svg>Agente de atendimento</span>
-                  <p>Agendado para quinta, 14h. Mando um lembrete na véspera.</p>
-                  <span class="inbox__stamp">10:44 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received chat-bubble--wide" data-ref="line" data-at="1.08" data-from="business">
+                    <span class="chat-bubble__author">Agente Aurora · IA</span>
+                    <p>Tem sim, a de dezembro. Gerei o Pix para você:</p>
+                    <div class="pix-charge">
+                      <span class="pix-charge__qr"></span>
+                      <div class="pix-charge__body"><span class="pix-charge__label">Pix · vence hoje</span><strong class="pix-charge__amount">R$ 189,90</strong><span class="pix-charge__code">00020126…br.gov.bcb.pix</span></div>
+                      <span class="status-pill" data-ref="pixStatus">Aguardando</span>
+                    </div>
+                    <span class="chat-bubble__action">Copiar código Pix</span>
+                    <span class="chat-bubble__stamp">10:32</span>
+                  </li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="1.48"><p>Pago!</p><span class="chat-bubble__stamp">10:42 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received" data-ref="line" data-at="1.74" data-from="business">
+                    <span class="chat-bubble__author">Agente Aurora · IA</span>
+                    <p>Recebido. Pagamento confirmado às 10:42.</p>
+                    <span class="chat-bubble__stamp">10:42</span>
+                  </li>
 
-                <li class="agent-chat__item inbox__message inbox__message--in" data-ref="line" data-at="3.06"><p>O armário vai precisar de um ajuste na medida. Dá?</p><span class="inbox__stamp">10:45</span></li>
-                <li class="agent-chat__item inbox__event" data-ref="line" data-at="3.3"><svg class="inbox__icon"><use href="#icon-handoff"/></svg>O agente passou a conversa ao Lucas, com um resumo.</li>
-                <li class="agent-chat__item handoff-note" data-ref="line" data-at="3.42">
-                  <span class="handoff-note__title">Resumo para o Lucas</span>
-                  <ul class="handoff-note__list"><li>Pedido 4821 chega amanhã</li><li>Parcela de dezembro paga às 10:42</li><li>Montagem agendada para quinta, 14h</li><li>Pede ajuste na medida do armário</li></ul>
-                </li>
-                <li class="agent-chat__item inbox__message inbox__message--out" data-ref="line" data-at="3.72">
-                  <span class="inbox__author">Lucas, do suporte</span>
-                  <p>Oi, Carla, aqui é o Lucas. Já vi o resumo: me manda a medida que eu acerto com a montagem.</p>
-                  <span class="inbox__stamp">10:47 <svg class="inbox__icon inbox__read"><use href="#icon-read"/></svg></span>
-                </li>
-              </ol>
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="2.06"><p>Vocês montam o armário em casa?</p><span class="chat-bubble__stamp">10:43 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received chat-bubble--wide" data-ref="line" data-at="2.28" data-from="business">
+                    <span class="chat-bubble__author">Agente Aurora · IA</span>
+                    <p>Montamos. Estes são os horários livres:</p>
+                    <div class="time-slots"><span class="time-slots__item" data-ref="slot">Qui · 14h</span><span class="time-slots__item">Qui · 16h</span><span class="time-slots__item">Sex · 10h</span></div>
+                    <span class="chat-bubble__stamp">10:43</span>
+                  </li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="2.52"><p>Quinta às 14h.</p><span class="chat-bubble__stamp">10:44 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received" data-ref="line" data-at="2.76" data-from="business">
+                    <span class="chat-bubble__author">Agente Aurora · IA</span>
+                    <p>Agendado para quinta, 14h. Mando um lembrete na véspera.</p>
+                    <span class="chat-bubble__stamp">10:44</span>
+                  </li>
+
+                  <li class="agent-chat__item chat-bubble chat-bubble--sent" data-ref="line" data-at="3.06"><p>O armário vai precisar de um ajuste na medida. Dá?</p><span class="chat-bubble__stamp">10:45 <svg class="chat-bubble__read"><use href="#icon-read"/></svg></span></li>
+                  <li class="agent-chat__item chat-app__notice" data-ref="line" data-at="3.32">Lucas, do suporte, entrou na conversa</li>
+                  <li class="agent-chat__item chat-bubble chat-bubble--received" data-ref="line" data-at="3.6" data-from="business">
+                    <span class="chat-bubble__author chat-bubble__author--human">Lucas · suporte</span>
+                    <p>Oi, Carla, aqui é o Lucas. Já vi o resumo: me manda a medida que eu acerto com a montagem.</p>
+                    <span class="chat-bubble__stamp">10:47</span>
+                  </li>
+                </ol>
+                <div class="chat-app__composer"><span class="chat-app__input">Mensagem</span><span class="chat-app__mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+              </div>
+            </div>
+            <div class="handoff-note" data-ref="handoff">
+              <span class="handoff-note__title"><svg class="inbox__icon"><use href="#icon-handoff"/></svg>Resumo para o Lucas</span>
+              <ul class="handoff-note__list"><li>Pedido 4821 chega amanhã</li><li>Parcela de dezembro paga às 10:42</li><li>Montagem agendada para quinta, 14h</li><li>Pede ajuste na medida do armário</li></ul>
             </div>
           </div>
         </div>
