@@ -8,6 +8,7 @@ import { initReveal } from './components/reveal.js';
 import { bindStepJumps } from './components/step-jump.js';
 import { createDotWordmark } from './effects/dot-wordmark.js';
 import { createClosingField, createHalftone } from './effects/glyph-field.js';
+import { createAgentsScene } from './scenes/agents.js';
 import { createChannelsScene } from './scenes/channels.js';
 import { createFlightScene } from './scenes/flight.js';
 import { createHiringScene } from './scenes/hiring.js';
@@ -24,6 +25,7 @@ const SCENES = {
   operation: createOperationScene,
   scale: createScaleScene,
   hiring: createHiringScene,
+  agents: createAgentsScene,
   channels: createChannelsScene,
 };
 

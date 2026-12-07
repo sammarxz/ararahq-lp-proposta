@@ -1,6 +1,6 @@
 # AraraHQ · proposta de landing page
 
-Proposta de nova landing page da AraraHQ: página escura, com linhas-guia de layout e cenas que avançam com o scroll (o dia em que o número para, os atalhos que custam o número, as regras da Meta, a operação da Arara, a escala, a contratação e os canais).
+Proposta de nova landing page da AraraHQ: página escura, com linhas-guia de layout e cenas que avançam com o scroll (o dia em que o número para, os atalhos que custam o número, as regras da Meta, a operação da Arara, a escala, a contratação, os agentes de IA e os canais).
 
 Site estático, sem build e sem dependências: HTML, CSS e JavaScript em módulos.
 

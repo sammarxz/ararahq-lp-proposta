@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Agents (07 · agentes de IA)
+   Uma conversa que avança: atende, cobra com Pix, agenda e passa para o time.
+   Os balões reaproveitam os de .inbox__message.
+   ========================================================================== */
+
+.agents {
+  height: 480vh;
+}
+
+/* Conversa: as linhas novas entram por baixo e empurram as antigas para cima */
+.agent-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 380px;
+  margin: 16px -8px 0;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 13px;
+  text-align: left;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 56px);
+  mask-image: linear-gradient(to bottom, transparent, #000 56px);
+}
+
+.agent-chat__item {
+  display: none;
+  flex-shrink: 0;
+}
+
+.agent-chat__item.is-visible {
+  display: block;
+  animation: chat-line-in 0.35s var(--ease-out) both;
+}
+
+.agent-chat__item.inbox__event.is-visible {
+  display: flex;
+}
+
+.agent-chat__item--wide {
+  max-width: 86%;
+}
+
+@keyframes chat-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Cobrança com Pix dentro do balão */
+.pix-charge {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 4px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(5, 10, 11, 0.35);
+  box-shadow: var(--ring);
+}
+
+/* QR desenhado com dois padrões cruzados: só precisa parecer um QR de longe */
+.pix-charge__qr {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgba(5, 10, 11, 0.9) 50%, transparent 0) 0 0 / 8px 8px,
+    linear-gradient(rgba(5, 10, 11, 0.9) 50%, transparent 0) 0 0 / 12px 12px,
+    var(--color-text);
+}
+
+.pix-charge__body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pix-charge__label,
+.pix-charge__code {
+  font: 500 10.5px var(--font-mono);
+  color: #c9e7e2;
+}
+
+.pix-charge__code {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.7;
+}
+
+.pix-charge__amount {
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horários livres */
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 4px;
+}
+
+.time-slots__item {
+  padding: 4px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(201, 231, 226, 0.35);
+  font: 500 11px var(--font-mono);
+  color: #c9e7e2;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.time-slots__item.is-on {
+  background: var(--color-mint);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+/* Resumo entregue ao time na passagem */
+.handoff-note {
+  align-self: center;
+  width: 86%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--color-surface-2);
+  box-shadow: var(--ring);
+}
+
+.handoff-note__title {
+  display: block;
+  margin-bottom: 6px;
+  font: var(--font-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-mint);
+}
+
+.handoff-note__list {
+  display: grid;
+  gap: 4px;
+  padding-left: 16px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  list-style: disc;
+}
