@@ -1,7 +1,8 @@
 /* ==========================================================================
    Pricing (10 · quanto custa)
-   Simulador do custo da Meta: um painel só, com tipo de mensagem, volume
-   e o resultado com a chamada no pé.
+   Simulador do custo da Meta montado sobre o grid da página: três faixas
+   (tipo de mensagem, volume e resultado, nota e chamada) separadas por linhas
+   que vão de uma linha-guia à outra, com cruzes nos cruzamentos.
    ========================================================================== */
 
 .pricing {
@@ -9,139 +10,191 @@
 }
 
 .pricing__head {
-  margin-bottom: 48px;
+  margin-bottom: 56px;
 }
 
 .pricing__title-accent {
   color: var(--color-mint);
 }
 
+/* Grid do simulador ----------------------------------------------------------
+   --split é a divisa vertical; --bleed leva as linhas até as guias laterais,
+   que ficam 28px fora do container. */
 .calc {
-  max-width: 640px;
-  margin: 0 auto;
-}
-
-.calc__panel {
+  --split: 42%;
+  --bleed: 28px;
+  --pad: clamp(24px, 3.2vw, 44px);
   position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--color-surface-2);
-  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
 }
 
-/* contorno por cima das abas, para a borda do card não sumir atrás delas */
-.calc__panel::after {
+.calc__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--split) 1fr;
+}
+
+/* linha de cima de cada faixa, de guia a guia, com as cruzes das pontas */
+.calc__row::before,
+.calc::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  box-shadow: var(--ring-card);
+  left: calc(-1 * var(--bleed) - 6px);
+  right: calc(-1 * var(--bleed) - 6px);
+  top: -6px;
+  height: 13px;
   pointer-events: none;
+  background:
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left 0 top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left 6px top 0 / 1px 13px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right 0 top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) right 6px top 0 / 1px 13px no-repeat,
+    linear-gradient(var(--guide-line), var(--guide-line)) left 13px top 6px / calc(100% - 26px) 1px no-repeat;
 }
 
-.calc__body {
-  padding: 4px 28px 28px;
+.calc::after {
+  top: auto;
+  bottom: -7px;
 }
 
-/* Tipo de mensagem: abas que formam o cabeçalho do card.
-   A aba ativa tem o fundo do card e se abre para o conteúdo; a inativa fica
-   mais escura, atrás da linha de base. */
-.segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* cruz onde a divisa vertical encontra cada linha */
+.calc__row::after,
+.calc::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--split) - 6px);
+  top: -6px;
+  width: 13px;
+  height: 13px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left 0 top 6px / 13px 1px no-repeat,
+    linear-gradient(var(--guide-cross), var(--guide-cross)) left 6px top 0 / 1px 13px no-repeat;
 }
 
-.segmented__option {
+.calc::before {
+  top: auto;
+  bottom: -7px;
+}
+
+/* divisa vertical: borda direita da primeira célula de cada faixa */
+.calc__row > :first-child {
+  box-shadow: inset -1px 0 0 var(--guide-line);
+}
+
+/* Tipo de mensagem ------------------------------------------------------------ */
+
+.calc__type {
   position: relative;
   cursor: pointer;
 }
 
-.segmented__option + .segmented__option {
-  box-shadow: inset 1px 0 0 var(--color-border-card);
-}
-
-.segmented__option input {
+.calc__type input {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.segmented__option span {
+.calc__type-body {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 28px 16px;
-  background: var(--color-surface-1);
-  box-shadow: inset 0 -1px 0 var(--color-border-card);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 16px;
+  row-gap: 6px;
+  height: 100%;
+  padding: 28px var(--pad) 28px 0;
   color: var(--color-text-subtle);
-  font-size: 14px;
-  font-weight: 500;
-  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+  transition: color 150ms;
 }
 
-/* traço menta no topo da aba ativa */
-.segmented__option span::before {
+.calc__type + .calc__type .calc__type-body {
+  padding-left: var(--pad);
+  padding-right: 0;
+}
+
+/* traço menta sobre a linha de cima, na largura da opção ativa */
+.calc__type-body::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
+  top: -1px;
   height: 2px;
   background: var(--color-mint);
   transform: scaleX(0);
-  transition: transform 220ms var(--ease-out);
+  transform-origin: left;
+  transition: transform 260ms var(--ease-out);
 }
 
-.segmented__option small {
-  font: 500 11px var(--font-mono);
+.calc__index {
+  grid-row: span 2;
+  padding-top: 5px;
+  font: 500 12px var(--font-mono);
   color: var(--color-text-subtle);
+  transition: color 150ms;
 }
 
-.segmented__option input:checked + span {
-  background: var(--color-surface-2);
-  box-shadow: none;
+.calc__type-name {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.calc__type-price {
+  font: 500 12px var(--font-mono);
+}
+
+.calc__type input:checked + .calc__type-body {
   color: var(--color-text);
 }
 
-.segmented__option input:checked + span::before {
+.calc__type input:checked + .calc__type-body::before {
   transform: scaleX(1);
 }
 
-.segmented__option input:checked + span small {
+.calc__type input:checked + .calc__type-body .calc__index,
+.calc__type input:checked + .calc__type-body .calc__type-price {
   color: var(--color-mint);
 }
 
-.segmented__option input:focus-visible + span {
+.calc__type input:focus-visible + .calc__type-body {
   outline: 2px solid var(--color-mint);
-  outline-offset: -4px;
+  outline-offset: -2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .segmented__option:hover input:not(:checked) + span {
+  .calc__type:hover input:not(:checked) + .calc__type-body {
     color: var(--color-text-muted);
   }
 }
 
-/* Volume */
-.calc__volume-row {
+/* Volume e resultado ---------------------------------------------------------- */
+
+.calc__cell {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 32px 0 14px;
+  flex-direction: column;
+  padding: var(--pad) var(--pad) var(--pad) 0;
 }
 
-.calc__label {
-  font-size: 14px;
-  color: var(--color-text-muted);
+.calc__result {
+  justify-content: space-between;
+  padding: var(--pad) 0 var(--pad) var(--pad);
+}
+
+.calc__eyebrow {
+  font: var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-mint);
 }
 
 .calc__volume {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  margin: 14px 0 22px;
+  font-size: clamp(40px, 4.4vw, 60px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
   color: var(--color-white);
 }
@@ -156,25 +209,27 @@
   appearance: none;
 }
 
+/* trilho fino como as linhas do grid; o trecho preenchido ganha o teal */
 .range::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(to right, var(--color-teal) var(--fill), var(--color-surface-4) var(--fill));
+  height: 2px;
+  background: linear-gradient(to right, var(--color-mint) var(--fill), var(--color-border-strong) var(--fill));
 }
 
 .range::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(to right, var(--color-teal) var(--fill), var(--color-surface-4) var(--fill));
+  height: 2px;
+  background: linear-gradient(to right, var(--color-mint) var(--fill), var(--color-border-strong) var(--fill));
 }
 
+/* o cursor é uma cruz, a mesma marca dos cruzamentos */
 .range::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
-  margin-top: -8px;
-  border-radius: 50%;
-  background: var(--color-white);
-  box-shadow: 0 0 0 4px var(--color-teal-ring);
+  margin-top: -10px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--color-mint), var(--color-mint)) center / 22px 2px no-repeat,
+    linear-gradient(var(--color-mint), var(--color-mint)) center / 2px 22px no-repeat,
+    var(--color-bg);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -183,9 +238,11 @@
   width: 22px;
   height: 22px;
   border: 0;
-  border-radius: 50%;
-  background: var(--color-white);
-  box-shadow: 0 0 0 4px var(--color-teal-ring);
+  border-radius: 0;
+  background:
+    linear-gradient(var(--color-mint), var(--color-mint)) center / 22px 2px no-repeat,
+    linear-gradient(var(--color-mint), var(--color-mint)) center / 2px 22px no-repeat,
+    var(--color-bg);
 }
 
 .range:focus-visible {
@@ -193,17 +250,17 @@
 }
 
 .range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px var(--color-mint);
+  box-shadow: 0 0 0 4px var(--color-teal-ring);
 }
 
 .range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 4px var(--color-mint);
+  box-shadow: 0 0 0 4px var(--color-teal-ring);
 }
 
 .presets {
   position: relative;
   height: 26px;
-  margin: 6px 11px 0;
+  margin: 8px 11px 0;
 }
 
 /* Cada volume pronto fica embaixo do ponto do slider que ele representa */
@@ -214,14 +271,12 @@
   transform: translateX(-50%);
   padding: 4px 8px;
   white-space: nowrap;
-  border-radius: 6px;
   color: var(--color-text-subtle);
   font: 500 12px var(--font-mono);
-  transition: color 150ms, background-color 150ms;
+  transition: color 150ms;
 }
 
 .presets__item.is-active {
-  background: var(--color-teal-tint);
   color: var(--color-mint);
 }
 
@@ -231,58 +286,53 @@
   }
 }
 
-/* Resultado */
-.calc__result {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px dashed var(--color-border-strong);
-}
-
-.calc__eyebrow {
-  font: var(--font-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-subtle);
-}
-
 /* Dourado só nos dígitos de dinheiro, como no guia da marca */
 .calc__total {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-top: 8px;
-  font-size: 48px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: clamp(56px, 7.4vw, 112px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
   color: var(--color-gold);
 }
 
 .calc__currency {
+  padding-top: 0.32em;
   font: 500 15px var(--font-mono);
   letter-spacing: 0;
   color: var(--color-gold-deep);
 }
 
 .calc__brl {
-  margin-top: 10px;
-  font-size: 14px;
+  margin-top: 18px;
+  font: 500 13px var(--font-mono);
   color: var(--color-text-muted);
+}
+
+/* Nota e chamada --------------------------------------------------------------- */
+
+.calc__foot {
+  align-items: center;
+}
+
+.calc__foot > :first-child {
+  padding: 28px var(--pad) 28px 0;
+}
+
+.calc__foot .button {
+  justify-self: end;
 }
 
 .calc__note {
   display: block;
-  margin-top: 16px;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-text-subtle);
-  text-align: center;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 @media (max-width: 900px) {
@@ -290,25 +340,41 @@
     padding: 110px 0 80px;
   }
 
-  .calc__body {
-    padding: 4px 20px 20px;
+  .calc {
+    --bleed: 0px;
   }
 
-  .segmented__option span {
-    padding: 14px 16px 12px;
-    font-size: 13px;
+  .calc__row {
+    grid-template-columns: 1fr;
   }
 
-  .calc__result {
-    flex-direction: column;
-    align-items: stretch;
+  .calc__row::after,
+  .calc::before {
+    content: none;
   }
 
-  .calc__result .button {
+  .calc__row > :first-child {
+    box-shadow: inset 0 -1px 0 var(--guide-line);
+  }
+
+  .calc__type-body,
+  .calc__type + .calc__type .calc__type-body,
+  .calc__cell,
+  .calc__result,
+  .calc__foot > :first-child {
+    padding: 22px 0;
+  }
+
+  .calc__foot {
+    padding-bottom: 24px;
+  }
+
+  .calc__foot > :first-child {
+    box-shadow: none;
+  }
+
+  .calc__foot .button {
+    justify-self: stretch;
     justify-content: center;
-  }
-
-  .calc__total {
-    font-size: 40px;
   }
 }
