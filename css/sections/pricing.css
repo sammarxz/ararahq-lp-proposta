@@ -22,20 +22,23 @@
    que ficam 28px fora do container. */
 .calc {
   --split: 50%;
-  --bleed: 28px;
-  --pad: clamp(24px, 3.2vw, 44px);
+  --bleed: 0px;
+  --pad: clamp(24px, 3.2vw, 40px);
   position: relative;
+  max-width: 920px;
+  margin: 0 auto;
 }
 
 .calc__row {
   position: relative;
   display: grid;
   grid-template-columns: var(--split) 1fr;
+  box-shadow: inset 1px 0 0 var(--guide-line), inset -1px 0 0 var(--guide-line);
 }
 
 /* linha de cima de cada faixa, de guia a guia, com as cruzes das pontas */
 .calc__row::before,
-.calc::after {
+.calc__main::after {
   content: "";
   position: absolute;
   left: calc(-1 * var(--bleed) - 6px);
@@ -51,14 +54,21 @@
     linear-gradient(var(--guide-line), var(--guide-line)) left 13px top 6px / calc(100% - 26px) 1px no-repeat;
 }
 
-.calc::after {
+/* a linha de baixo fecha a faixa principal; a nota fica fora do grid */
+.calc__main::after {
+  display: block;
   top: auto;
   bottom: -7px;
 }
 
-/* cruz onde a divisa vertical encontra cada linha */
-.calc__row::after,
-.calc::before {
+/* linhas internas: só o traço, sem cruzes (as cruzes ficam nos quatro cantos) */
+.calc__row + .calc__row::before {
+  background: linear-gradient(var(--guide-line), var(--guide-line)) left 6px top 6px / calc(100% - 12px) 1px no-repeat;
+}
+
+/* (sem cruz no encontro com a divisa vertical) */
+.calc__row:not(.calc__main)::after {
+  display: none;
   content: "";
   position: absolute;
   left: calc(var(--split) - 6px);
@@ -70,11 +80,6 @@
   background:
     linear-gradient(var(--guide-cross), var(--guide-cross)) left 0 top 6px / 13px 1px no-repeat,
     linear-gradient(var(--guide-cross), var(--guide-cross)) left 6px top 0 / 1px 13px no-repeat;
-}
-
-.calc::before {
-  top: auto;
-  bottom: -7px;
 }
 
 /* divisa vertical: borda direita da primeira célula de cada faixa */
@@ -103,14 +108,9 @@
   column-gap: 16px;
   row-gap: 6px;
   height: 100%;
-  padding: 28px var(--pad) 28px 0;
+  padding: 28px var(--pad);
   color: var(--color-text-subtle);
   transition: color 150ms;
-}
-
-.calc__type + .calc__type .calc__type-body {
-  padding-left: var(--pad);
-  padding-right: 0;
 }
 
 /* traço menta sobre a linha de cima, na largura da opção ativa */
@@ -174,12 +174,15 @@
 .calc__cell {
   display: flex;
   flex-direction: column;
-  padding: var(--pad) var(--pad) var(--pad) 0;
+  padding: var(--pad);
+}
+
+.calc__volume-cell .range {
+  margin-top: auto;
 }
 
 .calc__result {
   justify-content: space-between;
-  padding: var(--pad) 0 var(--pad) var(--pad);
 }
 
 .calc__eyebrow {
@@ -313,23 +316,18 @@
   color: var(--color-text-muted);
 }
 
-/* Nota e chamada --------------------------------------------------------------- */
+/* Chamada e nota ---------------------------------------------------------------
+   O botão fecha a coluna do valor, na mesma altura dos volumes prontos da
+   coluna ao lado; a nota fica fora do grid, embaixo. */
 
-.calc__foot {
-  align-items: center;
-}
-
-.calc__foot > :first-child {
-  padding: 28px var(--pad) 28px 0;
-}
-
-/* a chamada começa na mesma borda do valor, na coluna da direita */
 .calc__cta {
-  padding: 24px 0 24px var(--pad);
+  margin-top: 32px;
 }
 
 .calc__note {
   display: block;
+  margin-top: 20px;
+  text-align: center;
   font-size: 12px;
   line-height: 1.55;
   color: var(--color-text-subtle);
@@ -349,33 +347,18 @@
     grid-template-columns: 1fr;
   }
 
-  .calc__row::after,
-  .calc::before {
-    content: none;
-  }
 
   .calc__row > :first-child {
     box-shadow: inset 0 -1px 0 var(--guide-line);
   }
 
   .calc__type-body,
-  .calc__type + .calc__type .calc__type-body,
-  .calc__cell,
-  .calc__result,
-  .calc__foot > :first-child {
-    padding: 22px 0;
-  }
-
-  .calc__foot {
-    padding-bottom: 24px;
-  }
-
-  .calc__foot > :first-child {
-    box-shadow: none;
+  .calc__cell {
+    padding: 22px 20px;
   }
 
   .calc__cta {
-    padding: 0 0 4px;
+    margin-top: 24px;
   }
 
   .calc__cta .button {
