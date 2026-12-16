@@ -175,6 +175,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--pad);
+  container-type: inline-size;
 }
 
 .calc__volume-cell .range {
@@ -194,7 +195,8 @@
 
 .calc__volume {
   margin: 14px 0 22px;
-  font-size: clamp(40px, 4.4vw, 60px);
+  /* --len vem do JS (número de caracteres): o volume nunca passa da coluna */
+  font-size: min(60px, calc(100cqi / (var(--len, 7) * 0.55)));
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -295,7 +297,8 @@
   align-items: flex-start;
   gap: 12px;
   margin-top: 14px;
-  font-size: clamp(56px, 6.6vw, 96px);
+  /* encolhe com a quantidade de dígitos para caber na coluna, com o US$ ao lado */
+  font-size: min(96px, calc((100cqi - 64px) / (var(--len, 6) * 0.55)));
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.05em;

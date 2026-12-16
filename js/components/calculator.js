@@ -73,12 +73,14 @@ export function initCalculator(root) {
     const total = volume * PRICE[type];
 
     volumeOut.textContent = integer.format(volume);
+    volumeOut.style.setProperty('--len', volumeOut.textContent.length);
     range.value = String(volumeToPosition(volume));
     range.style.setProperty('--fill', `${(range.value / SLIDER_STEPS) * 100}%`);
     range.setAttribute('aria-valuetext', `${integer.format(volume)} mensagens`);
     presets.forEach((button) => button.classList.toggle('is-active', Number(button.dataset.volume) === volume));
 
     totalUsd.textContent = money.format(total);
+    totalUsd.parentElement.style.setProperty('--len', totalUsd.textContent.length);
     totalBrl.textContent = `≈ R$ ${money.format(total * rate.value)} no câmbio de hoje`;
     rateNote.textContent = `Valor da Meta, sem margem da Arara. US$ 1 = R$ ${money.format(rate.value)}${rate.live ? '' : ' (referência)'}, IOF à parte. A operação da Arara sai na proposta.`;
   }
