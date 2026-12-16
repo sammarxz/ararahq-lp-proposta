@@ -22,26 +22,43 @@
 }
 
 .calc__panel {
-  padding: 28px;
+  position: relative;
+  overflow: hidden;
   border-radius: 24px;
   background: var(--color-surface-2);
-  box-shadow: var(--ring-card), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.7);
 }
 
-/* Tipo de mensagem: dois botões lado a lado */
+/* contorno por cima das abas, para a borda do card não sumir atrás delas */
+.calc__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: var(--ring-card);
+  pointer-events: none;
+}
+
+.calc__body {
+  padding: 4px 28px 28px;
+}
+
+/* Tipo de mensagem: abas que formam o cabeçalho do card.
+   A aba ativa tem o fundo do card e se abre para o conteúdo; a inativa fica
+   mais escura, atrás da linha de base. */
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 14px;
-  background: var(--color-surface-1);
-  box-shadow: var(--ring);
 }
 
 .segmented__option {
   position: relative;
   cursor: pointer;
+}
+
+.segmented__option + .segmented__option {
+  box-shadow: inset 1px 0 0 var(--color-border-card);
 }
 
 .segmented__option input {
@@ -52,15 +69,30 @@
 }
 
 .segmented__option span {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  color: var(--color-text-muted);
+  gap: 4px;
+  padding: 18px 28px 16px;
+  background: var(--color-surface-1);
+  box-shadow: inset 0 -1px 0 var(--color-border-card);
+  color: var(--color-text-subtle);
   font-size: 14px;
   font-weight: 500;
   transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+/* traço menta no topo da aba ativa */
+.segmented__option span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-mint);
+  transform: scaleX(0);
+  transition: transform 220ms var(--ease-out);
 }
 
 .segmented__option small {
@@ -69,9 +101,13 @@
 }
 
 .segmented__option input:checked + span {
-  background: var(--color-surface-4);
-  box-shadow: var(--ring-strong);
+  background: var(--color-surface-2);
+  box-shadow: none;
   color: var(--color-text);
+}
+
+.segmented__option input:checked + span::before {
+  transform: scaleX(1);
 }
 
 .segmented__option input:checked + span small {
@@ -80,7 +116,13 @@
 
 .segmented__option input:focus-visible + span {
   outline: 2px solid var(--color-mint);
-  outline-offset: 2px;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmented__option:hover input:not(:checked) + span {
+    color: var(--color-text-muted);
+  }
 }
 
 /* Volume */
@@ -248,12 +290,13 @@
     padding: 110px 0 80px;
   }
 
-  .calc__panel {
-    padding: 20px;
+  .calc__body {
+    padding: 4px 20px 20px;
   }
 
-  .segmented {
-    grid-template-columns: 1fr;
+  .segmented__option span {
+    padding: 14px 16px 12px;
+    font-size: 13px;
   }
 
   .calc__result {
