@@ -2,6 +2,7 @@ import { qs, qsa } from './core/dom.js';
 import { applyEnvClasses, env, syncViewportWidth } from './core/env.js';
 import { createScrollEngine } from './core/scroll-engine.js';
 import { initAccordion } from './components/accordion.js';
+import { initCalculator } from './components/calculator.js';
 import { initNav } from './components/nav.js';
 import { initPerch } from './components/perch.js';
 import { initReveal } from './components/reveal.js';
@@ -46,6 +47,7 @@ qsa('[data-scene]').forEach((root) => {
 createStatement(qs('[data-statement]'), engine, env);
 initNav(qs('[data-nav]'), engine);
 initAccordion(qs('[data-accordion]'));
+initCalculator(qs('[data-calculator]'));
 initPerch(qs('[data-perch]'));
 initReveal(qsa('[data-reveal]'));
 

@@ -1,6 +1,6 @@
 # AraraHQ · proposta de landing page
 
-Proposta de nova landing page da AraraHQ: página escura, com linhas-guia de layout e cenas que avançam com o scroll (o dia em que o número para, os atalhos que custam o número, as regras da Meta, a operação da Arara, a escala, a contratação, os agentes de IA e os canais).
+Proposta de nova landing page da AraraHQ: página escura, com linhas-guia de layout e cenas que avançam com o scroll (o dia em que o número para, os atalhos que custam o número, as regras da Meta, a operação da Arara, a escala, a contratação, os agentes de IA, os canais e o simulador de custo).
 
 Site estático, sem build e sem dependências: HTML, CSS e JavaScript em módulos.
 
@@ -29,7 +29,7 @@ css/
 js/
   main.js            ponto de entrada: registra cenas, componentes e efeitos
   core/              DOM, matemática, ambiente, loop de scroll e encaixe dos cards
-  components/        nav, accordion, arara, toast e entrada ao aparecer
+  components/        nav, accordion, arara, toast, entrada ao aparecer e simulador de custo da Meta
   effects/           campo de ícones de mensagem (meio-tom e chamada final) e marca em pontos
   scenes/            uma cena por seção presa ao scroll
 ```

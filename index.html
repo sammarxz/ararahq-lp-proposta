@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="css/sections/operation.css">
   <link rel="stylesheet" href="css/sections/scale.css">
   <link rel="stylesheet" href="css/sections/hiring.css">
+  <link rel="stylesheet" href="css/sections/pricing.css">
   <link rel="stylesheet" href="css/sections/agents.css">
   <link rel="stylesheet" href="css/sections/channels.css">
   <link rel="stylesheet" href="css/sections/developers.css">
@@ -76,7 +77,7 @@
         <li><a class="site-nav__link" href="https://ararahq.com/#historias">Histórias</a></li>
         <li><a class="site-nav__link" href="#agentes">Agentes de IA</a></li>
         <li><a class="site-nav__link" href="https://ararahq.com/#agente">Desenvolvedores</a></li>
-        <li><a class="site-nav__link" href="https://ararahq.com/#planos">Planos</a></li>
+        <li><a class="site-nav__link" href="#custo">Quanto custa</a></li>
       </ul>
       <div class="site-nav__actions">
         <a class="site-nav__link site-nav__link--login" href="#">Área do cliente</a>
@@ -611,6 +612,7 @@
       </div>
     </section>
 
+
     <section class="section guides split agents" id="agentes" data-scene="agents" aria-labelledby="agentes-title">
       <span class="halftone halftone--top-right" data-halftone aria-hidden="true"></span>
       <div class="split__sticky">
@@ -794,14 +796,55 @@
       </div>
     </section>
 
+    <!-- 10 · Quanto custa (simulador do custo da Meta) -->
+    <section class="section guides pricing" id="custo" aria-labelledby="custo-title">
+      <span class="halftone halftone--top-left" data-halftone aria-hidden="true"></span>
+      <div class="container">
+        <div class="section-head pricing__head reveal" data-reveal>
+          <span class="tag"><span class="tag__index">10</span>Quanto custa</span>
+          <h2 class="section-title" id="custo-title">Quanto a Meta cobra <span class="pricing__title-accent">pelo seu volume.</span></h2>
+        </div>
+
+        <div class="calc reveal" data-reveal data-calculator data-fallback-rate="5.40">
+          <div class="calc__panel">
+            <div class="segmented" role="radiogroup" aria-label="Tipo de mensagem">
+              <label class="segmented__option"><input type="radio" name="tipo" value="utility" checked><span>Avisos, cobrança e códigos<small>US$ 0,0068</small></span></label>
+              <label class="segmented__option"><input type="radio" name="tipo" value="marketing"><span>Campanhas de marketing<small>US$ 0,0625</small></span></label>
+            </div>
+
+            <div class="calc__volume-row">
+              <label class="calc__label" for="calc-volume">Mensagens por mês</label>
+              <output class="calc__volume" data-ref="volumeOut" for="calc-volume">100.000</output>
+            </div>
+            <input class="range" id="calc-volume" type="range" min="0" max="1000" step="1" value="606" data-ref="range" aria-valuetext="100.000 mensagens">
+            <div class="presets" role="group" aria-label="Volumes prontos">
+              <button class="presets__item" type="button" data-volume="10000">10 mil</button>
+              <button class="presets__item is-active" type="button" data-volume="100000">100 mil</button>
+              <button class="presets__item" type="button" data-volume="1000000">1 milhão</button>
+            </div>
+
+            <div class="calc__result" aria-live="polite">
+              <div>
+                <span class="calc__eyebrow">Custo da Meta por mês</span>
+                <p class="calc__total"><span class="calc__currency">US$</span><span data-ref="totalUsd">680,00</span></p>
+                <p class="calc__brl" data-ref="totalBrl">≈ R$ 3.672,00 no câmbio de hoje</p>
+              </div>
+              <a class="button button--primary button--lg" href="#fim">Pedir proposta →</a>
+            </div>
+          </div>
+          <small class="calc__note" data-ref="rateNote">Valor da Meta, sem margem da Arara. US$ 1 = R$ 5,40 (referência), IOF à parte. A operação da Arara sai na proposta.</small>
+        </div>
+      </div>
+    </section>
+
     <div class="spacer guides" aria-hidden="true"></div>
 
-    <!-- 10 · Perguntas frequentes -->
+    <!-- 11 · Perguntas frequentes -->
     <section class="section guides faq" id="perguntas" aria-labelledby="perguntas-title">
       <div class="container faq__layout">
         <div class="faq__intro reveal" data-reveal>
           <div>
-            <span class="tag"><span class="tag__index">10</span>Perguntas frequentes</span>
+            <span class="tag"><span class="tag__index">11</span>Perguntas frequentes</span>
             <h2 class="section-title faq__title" id="perguntas-title">Antes de pedir o diagnóstico.</h2>
             <p class="faq__more"><a class="text-link" href="#">Ver todas as dúvidas →</a></p>
           </div>
@@ -820,7 +863,7 @@
           </div>
           <div class="accordion__item">
             <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-label">Quanto a Meta cobra por mensagem?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
-            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-label"><div class="accordion__panel-inner"><p class="accordion__answer">US$ 0,0625 por mensagem de marketing e US$ 0,0068 por utilidade, autenticação ou atendimento, pré-pago, convertido no câmbio do dia do depósito, com IOF. As 1.000 primeiras respostas do mês, por número, em conversa aberta pelo cliente, têm tarifa zero da Meta.</p></div></div>
+            <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-label"><div class="accordion__panel-inner"><p class="accordion__answer">US$ 0,0625 por mensagem de marketing e US$ 0,0068 por utilidade, autenticação ou atendimento, pré-pago, convertido no câmbio do dia do depósito, com IOF. As 1.000 primeiras respostas do mês, por número, em conversa aberta pelo cliente, têm tarifa zero da Meta. Dá para <a class="text-link" href="#custo">simular o seu volume</a> logo acima.</p></div></div>
           </div>
           <div class="accordion__item">
             <h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-label">Dá para testar antes de contratar?<span class="accordion__icon" aria-hidden="true">+</span></button></h3>
@@ -856,11 +899,11 @@
 
     <div class="spacer guides" aria-hidden="true"></div>
 
-    <!-- 11 · Chamada final -->
+    <!-- 12 · Chamada final -->
     <section class="section guides closing" id="fim" aria-labelledby="fim-title">
       <canvas class="closing__field" data-closing-field aria-hidden="true"></canvas>
       <div class="closing__content">
-        <span class="tag"><span class="tag__index">11</span>Diagnóstico da operação</span>
+        <span class="tag"><span class="tag__index">12</span>Diagnóstico da operação</span>
         <h2 class="closing__title" id="fim-title">Conte o tamanho da sua base <span class="closing__title-accent">e o volume que você quer colocar.<span class="closing__cursor" aria-hidden="true"></span></span></h2>
         <p class="closing__text">Um especialista responde em até 1 dia útil, olha com você o estado do número e devolve uma proposta com o custo da Meta separado do valor da operação.</p>
         <div class="closing__actions">
