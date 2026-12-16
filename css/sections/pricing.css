@@ -21,7 +21,7 @@
    --split é a divisa vertical; --bleed leva as linhas até as guias laterais,
    que ficam 28px fora do container. */
 .calc {
-  --split: 42%;
+  --split: 50%;
   --bleed: 28px;
   --pad: clamp(24px, 3.2vw, 44px);
   position: relative;
@@ -292,7 +292,7 @@
   align-items: flex-start;
   gap: 12px;
   margin-top: 14px;
-  font-size: clamp(56px, 7.4vw, 112px);
+  font-size: clamp(56px, 6.6vw, 96px);
   font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.05em;
@@ -323,8 +323,9 @@
   padding: 28px var(--pad) 28px 0;
 }
 
-.calc__foot .button {
-  justify-self: end;
+/* a chamada começa na mesma borda do valor, na coluna da direita */
+.calc__cta {
+  padding: 24px 0 24px var(--pad);
 }
 
 .calc__note {
@@ -373,8 +374,12 @@
     box-shadow: none;
   }
 
-  .calc__foot .button {
-    justify-self: stretch;
+  .calc__cta {
+    padding: 0 0 4px;
+  }
+
+  .calc__cta .button {
+    width: 100%;
     justify-content: center;
   }
 }
